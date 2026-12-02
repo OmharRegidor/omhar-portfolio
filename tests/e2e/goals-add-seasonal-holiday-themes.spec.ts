@@ -157,8 +157,7 @@ for (const width of [390, 1440]) {
         const top = page.locator(".top");
         await expect(top).toBeVisible();
         await expect(top).not.toHaveClass(/\bsolid\b/);
-        if (width > 860) await expect(top.locator(".nav a").first()).toBeVisible();
-        else await expect(page.locator(".mm-btn")).toBeVisible();
+        await expect(page.locator(".mm-btn")).toBeVisible();
         const header = await box(page, ".top");
         const sea = await box(page, "aside.sea");
         expect(overlaps(header, sea)).toBe(false);
