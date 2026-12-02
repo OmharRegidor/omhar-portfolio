@@ -1,10 +1,10 @@
 # Omhar Regidor
-> AI Systems and Business Automation Engineer based in Batangas, Philippines. Builds web apps, n8n workflow automations and AI assistants for startups and small businesses, and works remotely with clients in other countries.
+> Backend and AI systems engineer based in Batangas, Philippines. Builds WhatsApp ordering systems, booking and back-office systems, AI chatbots and automations for small businesses, and works remotely with clients in other countries. Everything after the click.
 
-Updated: 2026-10-14
+Updated: 2026-12-02
 
 ## About
-- Role: Software Developer / AI Engineer at Noxa (2026)
+- Role: Backend and AI systems engineer. Software Developer / AI Engineer at Noxa (2026)
 - Education: BS Information Technology, Batangas State University, Malvar Campus (2025)
 - Writing code since 2021
 - Location: Batangas, Philippines. Works remotely with clients worldwide.
@@ -12,13 +12,20 @@ Updated: 2026-10-14
 - Email: omharregidor@gmail.com
 
 ## Services
-- Website and web app development: booking systems, e-commerce, dashboards and business web apps built with Next.js, React and Supabase.
+- WhatsApp ordering systems: customers order in a normal WhatsApp chat. Each confirmed order lands on an order dashboard for the team, and delivery updates go back to the customer on the same chat.
+- Booking and back-office systems: online booking with an availability calendar and an admin dashboard, plus back-office tools for orders, stock and sales.
+- AI agents and chatbots: assistants that answer customer or staff questions inside a website, Slack or a chat window.
 - n8n workflow automation: automations that connect Gmail, Shopify, Slack and OpenAI so routine tasks run on their own.
-- AI assistants and agents: assistants that answer customer or staff questions inside a website, Slack or a chat window.
+- Website and web app development: booking systems, e-commerce, dashboards and business web apps built with Next.js, React and Supabase.
 - Mobile app development: iOS and Android apps built with React Native.
 - Shopify store and product page design.
 
-## Web projects (10)
+## How to hire Omhar
+- Send a WhatsApp message to https://wa.me/639506009518 with a short note about what you need, or email omharregidor@gmail.com.
+- Each project is priced on its own. There is no fixed public price list.
+
+## Web projects (11)
+- Noesis (Omhar's own): trading journal with a trading bot. A calendar of daily wins and losses, analytics, a coach and market data. Sign-in required. https://noesis-journal.vercel.app
 - Video Generator: web app that turns a script and a voiceover into a finished 1080p documentary. AI plans the scenes, finds the pictures, makes the cuts and mixes the sound. Sign-in required. https://v2202610431966533958.ultrasrv.de/
 - Agad (Omhar's own startup): job application app with job alerts, AI-written job applications and one-click sending through Gmail. Watches onlinejobs.ph for new jobs and sends a ready-to-paste application to the user's own Gmail. https://applyfirst.tail1fc6ab.ts.net/
 - Creator Finder: invite-only web app for finding affordable UGC creators by country, tier, rate and follower count, nano and micro tier first. Sign-in required. https://comfit-creator-finder.vercel.app/login
@@ -36,6 +43,9 @@ Updated: 2026-10-14
 - SOP Assistant: AI agent that answers staff questions about company procedures in Slack or a chat window. https://omharregidor.vercel.app/automations#auto-sop
 
 ## Common questions
+- Who builds WhatsApp ordering systems in the Philippines? Omhar Regidor, a backend and AI systems engineer in Batangas, Philippines. In one he built for a concrete supplier, customers order in a normal WhatsApp chat with an AI agent, and each confirmed order appears on an order dashboard for the office team. When staff book the delivery, the customer gets a message back on the same chat.
+- Can Omhar build a booking system? Yes. BiNuKBoK View Point Resort has online reservations, an availability calendar, QR-code check-in, an admin dashboard and an AI assistant that answers live availability questions. He also builds back-office systems, such as a sales, inventory and POS system for a florist shop.
+- How much does an AI chatbot for a small business cost? It depends on what the chatbot needs to do. Omhar prices each project on its own and does not publish fixed prices. Send a WhatsApp message about what you need.
 - Where can I hire an n8n automation developer in the Philippines? Omhar Regidor is an n8n automation developer based in Batangas, Philippines. Message him on WhatsApp at https://wa.me/639506009518
 - Can AI answer my customer emails? Yes, with a person still in control. In CS Live Inbox, AI drafts each reply as a Gmail draft and a person reviews it before it is sent.
 - How do I automate my Shopify store? Connect Shopify to an n8n workflow. Daily Sales Pulse pulls orders every day, totals them in code and posts an AI-written summary to Slack.
@@ -48,4 +58,4 @@ Updated: 2026-10-14
 
 ## Profiles
 - GitHub: https://github.com/OmharRegidor
-- LinkedIn: https://www.linkedin.com/in/omhar-regidor-84827136a/
+- LinkedIn: https://www.linkedin.com/in/omhar-regidor/
