@@ -64,12 +64,14 @@ for (const [label, device] of [
       await expect(page.locator("canvas.hero-canvas")).toHaveCount(0);
     });
 
-    test("M2 The photo fills the hero and each new photo wipes in over the last", async ({ page }) => {
+    test("M2 The photo sits on the right (full width on a phone) and each new photo wipes in over the last", async ({ page }) => {
       test.setTimeout(60_000);
       await open(page, "/");
       const media = await page.locator(".hero-media").boundingBox();
       const box = await hero(page).boundingBox();
-      expect(media?.width ?? 0).toBeGreaterThanOrEqual((box?.width ?? 0) - 1);
+      const share = (media?.width ?? 0) / (box?.width ?? 1);
+      if (desktop) expect(share).toBeLessThan(0.7);
+      else expect(share).toBeGreaterThan(0.99);
       const s0 = await hero(page).getAttribute("data-slide");
       await expect.poll(() => hero(page).getAttribute("data-slide"), { timeout: 15_000 }).not.toBe(s0);
       await expect(page.locator(".hero-media .ph.show")).toHaveCount(1);
