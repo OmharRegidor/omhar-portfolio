@@ -48,7 +48,7 @@ for (const [label, device] of [
     test.use(device);
     const desktop = device.viewport.width > 860;
 
-    test("M1 The hero is a short headline with a rolling green word, and no 3D", async ({ page }) => {
+    test("M1 The hero is a short headline with a rolling grey word, and no 3D", async ({ page }) => {
       await open(page, "/");
       const h1 = page.locator("header.hero h1");
       await expect(h1).toBeVisible();

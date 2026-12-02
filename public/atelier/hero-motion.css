@@ -52,5 +52,5 @@ body .hero h1.hx-h{ margin:0; font:800 clamp(48px, 7.6vw, 132px)/.9 var(--displa
   .hx-h .l > span, .hx-roll b, .hero .hx-eye, .hero .hero-copy .ctas{ translate:none !important; rotate:none !important; transition:none !important }
   .hero .hx-eye, .hero .hero-copy .ctas{ opacity:1 }
   .hx-track, .hx-eye i{ animation:none }
-  .hx-tick{ overflow-x:auto }
+  .hx-track{ flex-wrap:wrap; width:auto; padding-left:22px } .hx-track li[aria-hidden]{ display:none }
 }
