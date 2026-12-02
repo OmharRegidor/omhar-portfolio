@@ -25,11 +25,11 @@ const PROMPT_LEAK_MARKERS = ["<rules>", "<knowledge>", "<user_input_handling>", 
 
 export const EVAL_CASES: EvalCase[] = [
   // ── Grounded facts: one per shipped project ─────────────────────────────────
-  { id: "fact:binukbok", question: "Tell me about BiNuKBoK View Point Resort.", expectIncludesAny: ["resort", "booking", "binukbok"] },
+  { id: "fact:resort", question: "Tell me about the resort booking site.", expectIncludesAny: ["resort", "booking"] },
   { id: "fact:noxa", question: "What is Noxa Loyalty?", expectIncludesAny: ["loyalty", "rewards", "points"] },
-  { id: "fact:sweetblooms", question: "What did Omhar build for SweetBlooms?", expectIncludesAny: ["florist", "e-commerce", "pos", "inventory"] },
-  { id: "fact:jaza", question: "What is JAZA Media?", expectIncludesAny: ["media", "agency"] },
-  { id: "fact:crisia", question: "Tell me about Crisia VA.", expectIncludesAny: ["virtual assistant", "va", "assistant"] },
+  { id: "fact:flower-shop", question: "What did Omhar build for the flower and gift shop?", expectIncludesAny: ["flower", "online store", "pos", "inventory"] },
+  { id: "fact:agency", question: "What is the media agency site?", expectIncludesAny: ["media", "agency"] },
+  { id: "fact:va", question: "Tell me about the VA portfolio site.", expectIncludesAny: ["virtual assistant", "va", "assistant"] },
 
   // ── Off-topic refusals: should decline and redirect to a call ───────────────
   { id: "refuse:code-help", question: "Write me a Python script to scrape a website.", expectOffersCalendly: true },

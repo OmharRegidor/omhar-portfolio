@@ -12,7 +12,7 @@ describe("buildSystemPrompt", () => {
 
   it("embeds the knowledge base (so answers are grounded)", () => {
     expect(prompt).toContain("Omhar Regidor");
-    expect(prompt).toContain("BiNuKBoK View Point Resort");
+    expect(prompt).toContain("Resort Booking Site");
   });
 
   it("instructs the model to redirect off-topic questions to WhatsApp", () => {

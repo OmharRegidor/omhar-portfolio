@@ -29,27 +29,27 @@ Updated: 2026-12-02
 - Video Generator: web app that turns a script and a voiceover into a finished 1080p documentary. AI plans the scenes, finds the pictures, makes the cuts and mixes the sound. Sign-in required. https://v2202610431966533958.ultrasrv.de/
 - Agad (Omhar's own startup): job application app with job alerts, AI-written job applications and one-click sending through Gmail. Watches onlinejobs.ph for new jobs and sends a ready-to-paste application to the user's own Gmail. https://applyfirst.tail1fc6ab.ts.net/
 - Creator Finder: invite-only web app for finding affordable UGC creators by country, tier, rate and follower count, nano and micro tier first. Sign-in required. https://comfit-creator-finder.vercel.app/login
-- BiNuKBoK View Point Resort: resort booking site, admin dashboard and an AI assistant that answers live availability questions. https://binukbok-viewpoint.vercel.app
+- Resort Booking Site: booking site for a resort, admin dashboard and an AI assistant that answers live availability questions. https://binukbok-viewpoint.vercel.app
 - Noxa Loyalty: customer loyalty platform with a web app, an iOS app on the App Store and an Android app. https://www.noxaloyalty.com/
-- SweetBlooms: florist e-commerce with an internal sales, inventory and POS system. https://www.sweetblooms.ph/
-- JAZA Media: website for a media agency. https://www.jazamedia.com/
-- Crisia VA: portfolio site for a virtual assistant. https://crisia-va-portfolio.vercel.app/
-- HERA Bathroom: website design for a bathtub and vanity brand in Singapore, with its Shopify store. https://www.herabathroom.com/
-- HERA ATHENA: product page built in Shopify for a modular bathroom vanity system. https://store.herabathroom.com/pages/athena
+- Flower Shop Store and POS: online store for a flower and gift shop, with an internal sales, inventory and POS system. https://www.sweetblooms.ph/
+- Media Agency Site: website for a creative and marketing agency. https://www.jazamedia.com/
+- VA Portfolio Site: portfolio site for a virtual assistant. https://crisia-va-portfolio.vercel.app/
+- Bathroom Brand Website: website design for a bathtub and vanity brand in Singapore, with its Shopify store. https://www.herabathroom.com/
+- Modular Vanity Product Page: product page built in Shopify for a modular bathroom vanity system. https://store.herabathroom.com/pages/athena
 
-## n8n automations (3, built for Comfit, an online store)
+## n8n automations (3, built for a brand with an online store)
 - CS Live Inbox: Gmail and OpenAI workflow that triages support emails with a low-cost model and saves AI-drafted replies as Gmail drafts for a person to review. 9 steps. https://omharregidor.vercel.app/automations#auto-live-inbox
 - Daily Sales Pulse: scheduled workflow that pulls Shopify orders, calculates totals in code and posts an AI-written summary to Slack. 6 steps. https://omharregidor.vercel.app/automations#auto-sales-pulse
 - SOP Assistant: AI agent that answers staff questions about company procedures in Slack or a chat window. https://omharregidor.vercel.app/automations#auto-sop
 
 ## Common questions
 - Who builds WhatsApp ordering systems in the Philippines? Omhar Regidor, a backend and AI systems engineer in Batangas, Philippines. In one he built for a concrete supplier, customers order in a normal WhatsApp chat with an AI agent, and each confirmed order appears on an order dashboard for the office team. When staff book the delivery, the customer gets a message back on the same chat.
-- Can Omhar build a booking system? Yes. BiNuKBoK View Point Resort has online reservations, an availability calendar, QR-code check-in, an admin dashboard and an AI assistant that answers live availability questions. He also builds back-office systems, such as a sales, inventory and POS system for a florist shop.
+- Can Omhar build a booking system? Yes. He built a booking site for a resort with online reservations, an availability calendar, QR-code check-in, an admin dashboard and an AI assistant that answers live availability questions. He also builds back-office systems, such as a sales, inventory and POS system for a florist shop.
 - How much does an AI chatbot for a small business cost? It depends on what the chatbot needs to do. Omhar prices each project on its own and does not publish fixed prices. Send a WhatsApp message about what you need.
 - Where can I hire an n8n automation developer in the Philippines? Omhar Regidor is an n8n automation developer based in Batangas, Philippines. Message him on WhatsApp at https://wa.me/639506009518
 - Can AI answer my customer emails? Yes, with a person still in control. In CS Live Inbox, AI drafts each reply as a Gmail draft and a person reviews it before it is sent.
 - How do I automate my Shopify store? Connect Shopify to an n8n workflow. Daily Sales Pulse pulls orders every day, totals them in code and posts an AI-written summary to Slack.
-- Does Omhar work with clients outside the Philippines? Yes. He works remotely, and his clients include HERA Bathroom in Singapore.
+- Does Omhar work with clients outside the Philippines? Yes. He works remotely, and his clients include a bathtub and vanity brand in Singapore.
 
 ## Pages
 - Home: https://omharregidor.vercel.app/

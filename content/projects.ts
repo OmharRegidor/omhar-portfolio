@@ -33,7 +33,7 @@ const data: Project[] = [
   },
   {
     slug: "binukbok-viewpoint",
-    name: "BiNuKBoK View Point Resort",
+    name: "Resort Booking Site",
     blurb:
       "Full-stack resort booking site + admin dashboard featuring an AI assistant that answers live availability and guest-arrival questions from the database. Online reservations, availability calendar, and QR-code check-in.",
     url: "https://binukbok-viewpoint.vercel.app",
@@ -47,35 +47,35 @@ const data: Project[] = [
   },
   {
     slug: "sweetblooms",
-    name: "SweetBlooms",
+    name: "Flower Shop Store and POS",
     blurb:
-      "Florist e-commerce with an internal sales/inventory system and POS that tracks operations and prevents leaks.",
+      "Online store for a flower and gift shop, with an internal sales/inventory system and POS that tracks operations and prevents leaks.",
     url: "https://www.sweetblooms.ph/",
   },
   {
     slug: "jaza-media",
-    name: "JAZA Media",
-    blurb: "Media agency for scaling business operations and revenue.",
+    name: "Media Agency Site",
+    blurb: "Website for a creative and marketing agency that helps businesses scale their operations and revenue.",
     url: "https://www.jazamedia.com/",
   },
   {
     slug: "crisia-va",
-    name: "Crisia VA",
-    blurb: "Virtual assistant for founders, creators, and small businesses.",
+    name: "VA Portfolio Site",
+    blurb: "Portfolio site for a virtual assistant who supports founders, creators, and small businesses.",
     url: "https://crisia-va-portfolio.vercel.app/",
   },
   {
     slug: "hera-bathroom",
-    name: "HERA Bathroom",
+    name: "Bathroom Brand Website",
     blurb:
       "Website design for a Singapore bathtub and vanity brand, with its store built in Shopify. Showcases freestanding bathtubs and lets visitors book a site visit or shop the range.",
     url: "https://www.herabathroom.com/",
   },
   {
     slug: "hera-athena",
-    name: "HERA ATHENA",
+    name: "Modular Vanity Product Page",
     blurb:
-      "Product page built in Shopify for ATHENA, HERA's modular bathroom vanity system, where buyers choose the size, storage, top, mirror and finish.",
+      "Product page built in Shopify for a modular bathroom vanity system from a Singapore bathroom brand, where buyers choose the size, storage, top, mirror and finish.",
     url: "https://store.herabathroom.com/pages/athena",
   },
 ];

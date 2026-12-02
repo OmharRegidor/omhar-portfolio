@@ -11,16 +11,16 @@ describe("buildKnowledgeBlock", () => {
 
   it("includes every project name", () => {
     for (const name of [
-      "BiNuKBoK View Point Resort",
+      "Resort Booking Site",
       "Noxa Loyalty",
-      "SweetBlooms",
-      "JAZA Media",
-      "Crisia VA",
+      "Flower Shop Store and POS",
+      "Media Agency Site",
+      "VA Portfolio Site",
       "Agad",
       "Video Generator",
       "Creator Finder",
-      "HERA Bathroom",
-      "HERA ATHENA",
+      "Bathroom Brand Website",
+      "Modular Vanity Product Page",
       "Noesis",
     ]) {
       expect(kb).toContain(name);
