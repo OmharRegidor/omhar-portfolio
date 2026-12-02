@@ -116,7 +116,7 @@ for (const [label, device] of [
       await page.keyboard.press("Escape");
       await expect(page.locator("html")).not.toHaveClass(/mm-open/);
       await expect(page.locator("html")).not.toHaveClass(/mm-on/, { timeout: 3000 });
-      expect(await transformOf(page, "main")).toBe("none");
+      await expect.poll(() => transformOf(page, "main")).toBe("none");
       expect(await page.evaluate(() => Math.round(scrollY))).toBe(before);
     });
 

@@ -21,7 +21,7 @@
 .mm-open .mm-btn i:first-child{ rotate:45deg } .mm-open .mm-btn i:last-child{ rotate:-45deg }
 .mm-btn:focus-visible{ outline:2px solid #FFFFFF; outline-offset:2px }
 @media (max-width:860px){ .mm-btn .mm-t{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) } }
-html.mm-on{ overflow:hidden; background:#0D0D0D } html.mm-on body{ background:#0D0D0D }
+html.mm-on{ background:#0D0D0D } html.mm-on body{ background:#0D0D0D } html.mm-open{ overflow:hidden }
 .mm-on .top{ z-index:61 }
 .mm-open .top{ background:transparent !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important }
 .mm-on .mm-away{ transition:transform ${T}ms ${EASE}; will-change:transform }

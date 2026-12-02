@@ -337,6 +337,15 @@ test.describe("at 1440", () => {
 
   test("G2 The bar follows real loading, then fades into the site", async ({ page }) => {
     test.setTimeout(300_000);
+    const started = Date.now();
+    // One hero photo is held until 3 s after the page started and the 1.5 s look has been taken.
+    const looked = () => page.evaluate(() => Boolean(window.__splashRecorder?.at1500)).catch(() => true);
+    await page.route(HELD, async (route: Route) => {
+      while (!page.isClosed() && Date.now() - started < 30_000 && (Date.now() - started < 3000 || !(await looked()))) {
+        await new Promise((r) => setTimeout(r, 100));
+      }
+      await route.continue().catch(() => {});
+    });
     await page.goto("/?splash=on&theme=none", { waitUntil: "domcontentloaded" });
     await test.step("at 1.5 s the splash is open and the bar is partly filled", async () => {
       await expect.poll(async () => (await rec(page)).at1500, { timeout: 30_000 }).not.toBeNull();
