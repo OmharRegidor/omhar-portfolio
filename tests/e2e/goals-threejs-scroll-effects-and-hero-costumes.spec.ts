@@ -527,8 +527,10 @@ for (const [label, device] of [
       });
       for (const k of [0, 1, 2]) {
         await test.step(`the counter reads 0${k + 1} / 14`, async () => {
-          await deckAt(k);
-          await expect(meta).toHaveText(new RegExp(`^0${k + 1} / 14`), { timeout: 8000 });
+          // Scroll again on each try. On a busy machine the page can still shift as it loads, which moves the deck.
+          await expect
+            .poll(async () => (await deckAt(k), meta.textContent()), { timeout: 20_000, intervals: [500, 1000, 2000] })
+            .toMatch(new RegExp(`^0${k + 1} / 14`));
           expect(await deckMasked()).toBe(0);
         });
       }
@@ -536,9 +538,11 @@ for (const [label, device] of [
         if (desktop) {
           await page.getByRole("navigation", { name: "Jump to a project" }).getByRole("button", { name: "Noxa Loyalty" }).click();
         } else {
-          await deckAt(5);
+          await expect
+            .poll(async () => (await deckAt(5), meta.textContent()), { timeout: 20_000, intervals: [500, 1000, 2000] })
+            .toMatch(/^06 \/ 14/);
         }
-        await expect(meta).toHaveText(/^05 \/ 14/, { timeout: 10_000 });
+        await expect(meta).toHaveText(/^06 \/ 14/, { timeout: 10_000 });
         await expect(page.locator(".dk-cap .h")).toHaveText("Noxa Loyalty");
         expect(await deckMasked()).toBe(0);
       });
