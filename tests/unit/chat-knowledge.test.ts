@@ -21,9 +21,23 @@ describe("buildKnowledgeBlock", () => {
       "Creator Finder",
       "HERA Bathroom",
       "HERA ATHENA",
+      "Noesis",
     ]) {
       expect(kb).toContain(name);
     }
+  });
+
+  it("lists the services, starting with WhatsApp ordering, and no prices", () => {
+    const section = kb.slice(kb.indexOf("<services>"), kb.indexOf("</services>"));
+    for (const name of [
+      "WhatsApp ordering systems",
+      "Booking and back-office systems",
+      "AI agents and chatbots",
+      "n8n workflow automation",
+    ]) {
+      expect(section).toContain(name);
+    }
+    expect(section).not.toMatch(/[$₱€£]/);
   });
 
   it("includes the WhatsApp link so the bot can route to a chat with Omhar", () => {

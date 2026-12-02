@@ -4,6 +4,13 @@ import { ProjectsSchema, type Project } from "./schemas";
 // /projects renders the full list. Cards link directly to the project URL.
 const data: Project[] = [
   {
+    slug: "noesis",
+    name: "Noesis",
+    blurb:
+      "Omhar's own trading journal with a trading bot. A calendar of daily wins and losses, analytics, a coach and market data. Sign-in required.",
+    url: "https://noesis-journal.vercel.app",
+  },
+  {
     slug: "video-generator",
     name: "Video Generator",
     blurb:

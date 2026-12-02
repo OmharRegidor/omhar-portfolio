@@ -14,7 +14,7 @@ const data: Profile = {
     { label: 'GitHub', url: 'https://github.com/OmharRegidor' },
     {
       label: 'LinkedIn',
-      url: 'https://www.linkedin.com/in/omhar-regidor-84827136a/',
+      url: 'https://www.linkedin.com/in/omhar-regidor/',
     },
     {
       label: 'Facebook',
