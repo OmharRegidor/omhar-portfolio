@@ -157,7 +157,7 @@ a.logo .sea-mark{ flex:none; display:block; width:20px; height:20px; align-self:
 @keyframes sea-mark-in{ from{ opacity:0; transform:translateY(3px) } to{ opacity:1; transform:none } }
 .sea.sea-still, .sea.sea-still *, .sea-mark.sea-still{ animation:none !important; transition:none !important }
 @media (max-width:860px){ a.logo .sea-mark{ width:18px; height:18px } }
-@media (max-width:360px){ .sea{ max-width:calc(100vw - 96px); gap:2px; padding-left:12px; font-size:12.5px } .sea .sea-x{ width:32px } }
+@media (max-width:360px){ .sea{ max-width:calc(100vw - 96px); gap:0; padding-left:10px; font-size:12.5px } .sea .sea-x{ width:32px } }
 @media print{ .sea, .sea-mark{ display:none } }
 `;
 
