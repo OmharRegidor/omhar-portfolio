@@ -671,11 +671,6 @@ body[data-photo="slideshow"] .ph.show{ opacity:1 }
 body[data-photo="slideshow"] .ph{ transition:opacity 650ms ease }
 body[data-photo="slideshow"] .ph.show{ animation:kb 3.6s ease-out both }
 @keyframes kb{ from{ transform:scale(1.06) } to{ transform:none } }
-/* The point portrait from hero-particles.js sits over the photos, under the shade, and fades in once it has drawn
-   the photo already showing. The photos stop their slow zoom under it, so the crop is the same if it ever goes. */
-.hero-canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:pan-y; opacity:0; transition:opacity 600ms var(--ease) }
-.hero[data-fx="particles"] .hero-canvas{ opacity:1 }
-.hero[data-fx="particles"] .ph{ animation:none }
 .slides-ui{ position:absolute; right:clamp(20px, 7vw, 120px); bottom:clamp(28px, 6vh, 56px); z-index:2; display:flex; align-items:center; gap:14px }
 body:not([data-photo="slideshow"]) .slides-ui{ display:none }
 .s-pause{ width:34px; height:34px; border-radius:50%; border:1px solid rgb(255 255 255 / .3); background:rgb(255 255 255 / .06); color:#FFFFFF; display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(6px) }
@@ -690,10 +685,6 @@ body.play .hero-media{ animation:settle 1800ms var(--ease) both }
     linear-gradient(90deg, var(--hero-bg) 0%, var(--hero-bg) 34%, color-mix(in srgb, var(--hero-bg) 82%, transparent) 44%, color-mix(in srgb, var(--hero-bg) 25%, transparent) 62%, transparent 78%),
     linear-gradient(0deg, color-mix(in srgb, var(--hero-bg) 55%, transparent) 0%, transparent 38%),
     linear-gradient(180deg, color-mix(in srgb, var(--hero-bg) 45%, transparent) 0%, transparent 22%) }
-/* The point portrait is brighter than the photo behind the nav, so it gets a deeper top shade that fades in with it. */
-.hero-shade::before{ content:""; position:absolute; inset:0; opacity:0; transition:opacity 600ms var(--ease);
-  background:linear-gradient(180deg, color-mix(in srgb, var(--hero-bg) 62%, transparent) 0%, color-mix(in srgb, var(--hero-bg) 42%, transparent) 10%, transparent 28%) }
-.hero[data-fx="particles"] .hero-shade::before{ opacity:1 }
 /* Header stays fixed at the top. Clear over the hero, a solid dark bar once the page scrolls. */
 .top{ position:fixed; top:0; left:0; right:0; z-index:40; display:flex; align-items:center; gap:clamp(16px, 3vw, 40px); padding:26px clamp(20px, 7vw, 120px); transition:padding 300ms var(--ease), background-color 300ms ease, box-shadow 300ms ease }
 .top.solid{ padding-block:14px; background:color-mix(in srgb, var(--hero-bg) 96%, transparent); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); box-shadow:0 1px 0 rgb(255 255 255 / .08) }
@@ -1048,6 +1039,7 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
 </style>
 <link rel="stylesheet" href="/atelier/glass.css">
 <link rel="stylesheet" href="/atelier/editorial.css">
+<link rel="stylesheet" href="/atelier/hero-motion.css">
 </head>
 <body data-reveal="dot" data-photo="slideshow" data-accent="mono" data-head="geist" data-mode="light"><a class="skip" href="#main">Skip to content</a>
 <div id="splash" class="splash" data-progress="0" aria-hidden="true" data-nosnippet>
@@ -1071,7 +1063,7 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
   <a class="book top-book" href="https://wa.me/639506009518?text=Hi%20Omhar%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>
 </nav>
 
-<header class="hero">
+<header class="hero" data-fx="still">
   <div class="hero-media">
     <img class="ph ph-costume" decoding="async" fetchpriority="high" alt="">
     <img class="ph ph-campus-day" src="/atelier/hero/campus-day.jpg" decoding="async" fetchpriority="high" alt="Omhar Regidor, AI engineer and software developer in Batangas, Philippines">
@@ -1083,16 +1075,13 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-copy">
-    <p class="eyebrow fade-in" style="--d:80ms"><svg class="icon" aria-hidden="true" focusable="false"><use href="/atelier/icons.svg#i-code"/></svg>Backend &amp; AI Systems Engineer</p>
-    <h1>
-      <span class="ln" style="--i:0"><span>Helping businesses</span></span>
-      <span class="ln" style="--i:1"><span>reduce their</span></span>
-      <span class="ln" style="--i:2"><span><em>manual processes</em>.</span></span>
-    </h1>
-    <p class="sub fade-in" style="--d:520ms">I build the systems behind small businesses. WhatsApp ordering, booking and back-office systems, AI chatbots and automations that cut repetitive work. Everything after the click.</p>
-    <div class="ctas fade-in" style="--d:680ms">
-      <a class="book" href="https://wa.me/639506009518?text=Hi%20Omhar%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp <svg class="icon" aria-hidden="true" focusable="false"><use href="/atelier/icons.svg#i-arrow-right"/></svg></a>    </div>    <p class="assure fade-in" style="--d:820ms">11 live web projects <span aria-hidden="true">·</span> 3 n8n automations <span aria-hidden="true">·</span> Writing code since 2021 <span aria-hidden="true">·</span> Based in Batangas, Philippines</p>
+    <p class="hx-eye"><i aria-hidden="true"></i>Backend &amp; AI engineer · Open for projects</p>
+    <h1 class="hx-h"><span class="l" style="--i:0"><span>I build what</span></span> <span class="l" style="--i:1"><span>runs your</span></span> <span class="l" style="--i:2"><span class="hx-roll"><b class="on">WhatsApp orders.</b><b aria-hidden="true">Bookings.</b><b aria-hidden="true">AI chats.</b><b aria-hidden="true">Back office.</b><b aria-hidden="true">Busywork.</b></span></span></h1>
+    <div class="ctas">
+      <a class="book" href="https://wa.me/639506009518?text=Hi%20Omhar%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">Chat on WhatsApp <svg class="icon" aria-hidden="true" focusable="false"><use href="/atelier/icons.svg#i-arrow-right"/></svg></a>
+    </div>
   </div>
+  <div class="hx-tick"><ul class="hx-track"><li>11 live web projects</li><li>3 n8n automations</li><li>Writing code since 2021</li><li>Based in Batangas, Philippines</li><li>Everything after the click</li><li aria-hidden="true">11 live web projects</li><li aria-hidden="true">3 n8n automations</li><li aria-hidden="true">Writing code since 2021</li><li aria-hidden="true">Based in Batangas, Philippines</li><li aria-hidden="true">Everything after the click</li><li aria-hidden="true">11 live web projects</li><li aria-hidden="true">3 n8n automations</li><li aria-hidden="true">Writing code since 2021</li><li aria-hidden="true">Based in Batangas, Philippines</li><li aria-hidden="true">Everything after the click</li><li aria-hidden="true">11 live web projects</li><li aria-hidden="true">3 n8n automations</li><li aria-hidden="true">Writing code since 2021</li><li aria-hidden="true">Based in Batangas, Philippines</li><li aria-hidden="true">Everything after the click</li></ul></div>
   <div class="slides-ui" role="group" aria-label="Hero photos"><button class="s-pause" id="s-pause" type="button" aria-label="Pause slideshow"></button></div>
 </header>
 
@@ -1574,9 +1563,8 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
   /* ---------- hero slideshow ---------- */
   // The one controller for the hero photos: their order, the 6 second hold, the pause button and the hover peek.
   // During an event, or with a ?theme= preview, the costume photo comes first. It shows the right <img> first,
-  // then writes data-slide and data-paused on the hero. hero-particles.js only draws what those say, and writes
-  // data-fx="particles" while its point portrait is up. It starts once the page is parsed, because seasonal.js,
-  // which knows the event, loads after this script.
+  // then writes data-slide and data-paused on the hero. Each new photo wipes in over the last (hero-motion.css).
+  // It starts once the page is parsed, because seasonal.js, which knows the event, loads after this script.
   const startHero = () => {
     const slides = window.atelierHeroSlides;
     const hero = document.querySelector('.hero');
@@ -1612,7 +1600,8 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
     };
     function showSlide(k) {
       si = (k + SLIDES.length) % SLIDES.length;
-      document.querySelectorAll('.ph.show').forEach(x => x.classList.remove('show'));
+      document.querySelectorAll('.ph.was').forEach(x => x.classList.remove('was'));
+      document.querySelectorAll('.ph.show').forEach(x => { x.classList.remove('show'); x.classList.add('was'); });
       if (body.dataset.photo !== 'slideshow') return;
       const img = imgFor(SLIDES[si], hold);
       if (img) img.classList.add('show');
@@ -1736,11 +1725,11 @@ body.play .fade-in{ animation:fade 900ms var(--ease) both; animation-delay:var(-
 </script>
 <script src="/atelier/calc.js"></script>
 <script src="/atelier/site-menu.js"></script>
+<script src="/atelier/hero-motion.js"></script>
 <script src="/atelier/ask-omhar.js"></script>
 <script src="/atelier/glass.js"></script>
 <script src="/atelier/cursor.js"></script>
 <script src="/atelier/seasonal.js"></script>
 <script src="/atelier/splash.js"></script>
-<script type="module" src="/atelier/hero-particles.js"></script>
 </body>
 </html>

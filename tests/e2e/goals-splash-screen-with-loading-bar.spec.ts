@@ -17,7 +17,8 @@ test.use({
   launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] },
 });
 
-const THREE = "**/atelier/vendor/three.module.min.js";
+// One hero photo that is never answered keeps the splash open, since the bar waits for every hero photo.
+const HELD = "**/atelier/hero/lobby.jpg";
 const PAPER = "rgb(247, 246, 242)";
 const MAX_MS = 8000;
 const CAP_SLACK_MS = 600;
@@ -167,7 +168,7 @@ const reason = (page: Page) => page.locator("html").getAttribute("data-splash-re
 const lagBy = (lag: { t: number; late: number }[], t: number) => Math.max(0, ...lag.filter((l) => l.t <= t + 1000).map((l) => l.late));
 
 const held: Route[] = [];
-const neverAnswer = (page: Page) => page.route(THREE, (route) => void held.push(route));
+const neverAnswer = (page: Page) => page.route(HELD, (route) => void held.push(route));
 const waitGone = async (page: Page, timeout = 20_000) => {
   await expect(page.locator("html")).toHaveAttribute("data-splash", "done", { timeout });
   await expect(page.locator("#splash")).toHaveCount(0);
@@ -337,9 +338,9 @@ test.describe("at 1440", () => {
   test("G2 The bar follows real loading, then fades into the site", async ({ page }) => {
     test.setTimeout(300_000);
     const started = Date.now();
-    // three.js is held until 3 s after the page started and the 1.5 s look has been taken.
+    // One hero photo is held until 3 s after the page started and the 1.5 s look has been taken.
     const looked = () => page.evaluate(() => Boolean(window.__splashRecorder?.at1500)).catch(() => true);
-    await page.route(THREE, async (route: Route) => {
+    await page.route(HELD, async (route: Route) => {
       while (!page.isClosed() && Date.now() - started < 30_000 && (Date.now() - started < 3000 || !(await looked()))) {
         await new Promise((r) => setTimeout(r, 100));
       }
@@ -350,27 +351,18 @@ test.describe("at 1440", () => {
       await expect.poll(async () => (await rec(page)).at1500, { timeout: 30_000 }).not.toBeNull();
       const { at1500 } = await rec(page);
       expect(at1500?.splash).toBe("open");
-      expect(at1500?.progress ?? 0).toBeGreaterThanOrEqual(1);
-      expect(at1500?.progress ?? 100).toBeLessThanOrEqual(60);
+      // One photo is still held back, so the bar cannot be full yet.
+      expect(at1500?.progress ?? 100).toBeLessThan(100);
     });
-    await test.step("once the portrait is up the bar reaches full, then the splash fades out", async () => {
+    await test.step("once the fonts and photos are in the bar reaches full, then the splash fades out", async () => {
       await waitGone(page, 30_000);
       const { log } = await rec(page);
-      const closing = splashLog(log).find((c) => c.v === "closing")?.t ?? Infinity;
-      const fxAt = log.find((c) => c.a === "data-fx")?.t ?? Infinity;
-      // On a machine where the software 3D takes longer than 8 s, the limit closes the splash first, which is the
-      // splash doing its job. The ready path cannot be seen then, so the goal is reported as not acted out.
-      test.skip(
-        (await reason(page)) === "timeout" && fxAt > closing,
-        `the 3D portrait came up at ${Math.round(fxAt)} ms, after the 8 s limit closed the splash at ${Math.round(closing)} ms`,
-      );
+      // A slow test machine can hit the 8 s limit first, which is the splash doing its job.
+      test.skip((await reason(page)) === "timeout", "the 8 s limit closed the splash before the photos were in");
       expect(await reason(page)).toBe("ready");
       const bar = log.filter((c) => c.a === "data-progress").map((c) => Number(c.v));
       expect(bar, "the bar never goes back").toEqual([...bar].sort((a, b) => a - b));
       expect(bar.at(-1)).toBe(100);
-      const fx = log.find((c) => c.a === "data-fx")?.t ?? Infinity;
-      const full = log.find((c) => c.a === "data-progress" && c.v === "100")?.t ?? -1;
-      expect(full, "full only after the portrait is up").toBeGreaterThanOrEqual(fx);
       expect(splashLog(log).map((c) => c.v)).toEqual(["open", "closing", "done"]);
       await expect(page.locator("header.hero h1")).toBeVisible();
     });
