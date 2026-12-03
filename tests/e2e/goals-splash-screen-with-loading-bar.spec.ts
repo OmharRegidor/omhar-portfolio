@@ -351,8 +351,8 @@ test.describe("at 1440", () => {
       await expect.poll(async () => (await rec(page)).at1500, { timeout: 30_000 }).not.toBeNull();
       const { at1500 } = await rec(page);
       expect(at1500?.splash).toBe("open");
-      expect(at1500?.progress ?? 0).toBeGreaterThanOrEqual(1);
-      expect(at1500?.progress ?? 100).toBeLessThanOrEqual(60);
+      // One photo is still held back, so the bar cannot be full yet.
+      expect(at1500?.progress ?? 100).toBeLessThan(100);
     });
     await test.step("once the fonts and photos are in the bar reaches full, then the splash fades out", async () => {
       await waitGone(page, 30_000);

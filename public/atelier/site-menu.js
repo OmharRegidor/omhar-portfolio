@@ -138,10 +138,16 @@ html.mm-on{ background:#0D0D0D } html.mm-on body{ background:#0D0D0D } html.mm-o
     if (!samePage) return; // another page: let the browser go there
     e.preventDefault();
     history.pushState(null, '', url.hash);
-    // The page slides back first, then scrolls to the section.
+    // The page slides back first, then jumps to the section (the slide is the movement).
     setOpen(false, {
       restoreFocus: false,
-      then: () => document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' }),
+      // Two frames later the page has dropped its tilt, so the section is measured where it really is.
+      then: () => {
+        const go = () => document.getElementById(url.hash.slice(1))?.scrollIntoView({ behavior: 'auto' });
+        requestAnimationFrame(() => requestAnimationFrame(go));
+        // Late photos above the section can still push it down, so check once more and land again if it moved.
+        setTimeout(() => { const t = document.getElementById(url.hash.slice(1)); if (t && Math.abs(t.getBoundingClientRect().top) > 120) go(); }, 450);
+      },
     });
   });
 })();
