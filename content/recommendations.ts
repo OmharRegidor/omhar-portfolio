@@ -11,13 +11,13 @@ const data: Recommendation[] = [
   {
     quote:
       "Omhar Regidor helped us modernize our business with a system that made order management and customer transactions much easier. His ability to turn our ideas into a clean and functional solution gave us confidence to scale our operations.",
-    name: "SweetBlooms Team",
+    name: "Owner, flower and gift shop",
     title: "Flower & Gift Shop Business",
   },
   {
     quote:
       "The systems and automation developed by Omhar Regidor significantly improved our workflow and team productivity. His understanding of both business operations and technology allowed us to focus more on growth while reducing manual work.",
-    name: "JAZA Media Management",
+    name: "Management, creative agency",
     title: "Creative & Marketing Agency",
   },
   {
@@ -29,7 +29,7 @@ const data: Recommendation[] = [
   {
     quote:
       "Partnering with Omhar Regidor allowed us to organize our internal processes and automate repetitive tasks efficiently. His attention to detail and commitment to delivering quality solutions made a huge impact on our daily operations.",
-    name: "Crisia Virtual Assistant Team",
+    name: "Virtual assistant business",
     title: "Virtual Assistance Services",
   },
 ];

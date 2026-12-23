@@ -23,7 +23,7 @@ describe("ChatPanel", () => {
   it("offers suggested starter questions and a Book a call CTA on the empty state", () => {
     render(<ChatPanel open onOpenChange={() => {}} />);
     expect(screen.getByRole("link", { name: /book a call/i })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /BiNuKBoK and Noxa Loyalty/i })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /resort booking site and Noxa Loyalty/i })).toBeInTheDocument();
   });
 
   it("makes clear it is an AI assistant, not Omhar himself", () => {

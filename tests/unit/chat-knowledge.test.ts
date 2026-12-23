@@ -11,19 +11,33 @@ describe("buildKnowledgeBlock", () => {
 
   it("includes every project name", () => {
     for (const name of [
-      "BiNuKBoK View Point Resort",
+      "Resort Booking Site",
       "Noxa Loyalty",
-      "SweetBlooms",
-      "JAZA Media",
-      "Crisia VA",
+      "Flower Shop Store and POS",
+      "Media Agency Site",
+      "VA Portfolio Site",
       "Agad",
       "Video Generator",
       "Creator Finder",
-      "HERA Bathroom",
-      "HERA ATHENA",
+      "Bathroom Brand Website",
+      "Modular Vanity Product Page",
+      "Noesis",
     ]) {
       expect(kb).toContain(name);
     }
+  });
+
+  it("lists the services, starting with WhatsApp ordering, and no prices", () => {
+    const section = kb.slice(kb.indexOf("<services>"), kb.indexOf("</services>"));
+    for (const name of [
+      "WhatsApp ordering systems",
+      "Booking and back-office systems",
+      "AI agents and chatbots",
+      "n8n workflow automation",
+    ]) {
+      expect(section).toContain(name);
+    }
+    expect(section).not.toMatch(/[$₱€£]/);
   });
 
   it("includes the WhatsApp link so the bot can route to a chat with Omhar", () => {

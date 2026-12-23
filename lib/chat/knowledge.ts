@@ -6,6 +6,7 @@ import { certifications } from "@/content/certifications";
 import { recommendations } from "@/content/recommendations";
 import { automations } from "@/content/automations";
 import { gear } from "@/content/gear";
+import { services } from "@/content/services";
 
 /** Rough token estimate (~4 chars/token) — good enough for budget guards. */
 export function estimateTokens(text: string): number {
@@ -39,6 +40,10 @@ export function buildKnowledgeBlock(): string {
   if (profile.email) lines.push(`Email: ${profile.email}`);
   for (const s of profile.socials) lines.push(`${s.label}: ${s.url}`);
   lines.push("</contact>");
+
+  lines.push("<services>");
+  for (const s of services) lines.push(`- ${s.name}: ${s.summary}`);
+  lines.push("</services>");
 
   lines.push("<projects>");
   for (const p of projects) {

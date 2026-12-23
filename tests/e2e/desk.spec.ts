@@ -64,7 +64,7 @@ test.describe("without WebGL", () => {
     await page.addInitScript(() => { Object.defineProperty(window, "WebGL2RenderingContext", { value: undefined }); });
     await page.goto("/?event=christmas"); await expect(page.locator("html")).toHaveClass(/still/);
     expect(await page.locator('picture[data-still="hero"] img').evaluate((i: HTMLImageElement) => i.currentSrc)).toContain("christmas-hero");
-    for (const name of ["Noesis", "SweetBlooms", "HERA ATHENA"]) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
+    for (const name of ["Noesis", "Tidewell", "Flower Shop Store and POS"]) await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Run it" }).click(); await expect(page.locator("#run-result")).toContainText("Draft waiting in Gmail", { timeout: 15_000 });
     expect(errors).toEqual([]);
   });

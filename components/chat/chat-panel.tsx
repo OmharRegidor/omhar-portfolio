@@ -30,7 +30,7 @@ const SUGGESTED = [
   "What kind of projects has Omhar shipped?",
   "What's Omhar's tech stack?",
   "Is Omhar available for freelance work?",
-  "Tell me about BiNuKBoK and Noxa Loyalty.",
+  "Tell me about the resort booking site and Noxa Loyalty.",
 ];
 const ERROR_REPLY = `Sorry — something went wrong on my end. You can reach Omhar directly here: ${profile.calendlyUrl}`;
 const RATE_REPLY = `You're sending messages a little quickly! Give it a moment, or just book a quick call: ${profile.calendlyUrl}`;
