@@ -84,60 +84,68 @@
 
   /* styles */
   const css = `
-.ao-launch{ position:fixed; right:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:45; width:60px; height:60px; display:grid; place-items:center; padding:0; border:1px solid rgb(255 255 255 / .22); border-radius:50%; background:#121413; color:#FFFFFF; cursor:pointer; box-shadow:0 14px 34px rgb(0 0 0 / .3); transition:opacity 260ms ease, translate 360ms var(--ease, ease), background-color 200ms ease, visibility 0s linear 360ms; opacity:0; translate:0 12px; visibility:hidden }
+.ao-launch, .ao-panel{ --ao-back:#171615; --ao-cap:#23211F; --ao-edge:#45403A; --ao-line:#322E2A; --ao-text:#F2EDE4; --ao-quiet:#B9B2A7; --ao-hot:var(--signal, #FF5B45); --ao-hot-ink:var(--signal-ink, #140604); --ao-lip:0 3px 0 #0a0908, 0 3px 0 1px var(--ao-edge) }
+.ao-launch{ position:fixed; right:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:45; width:60px; height:60px; display:grid; place-items:center; padding:0; border:1px solid var(--ao-edge); border-radius:50%; background:var(--ao-cap); color:var(--ao-text); cursor:pointer; box-shadow:0 12px 30px rgb(0 0 0 / .4); transition:opacity 260ms ease, translate 360ms var(--ease, ease), background-color 200ms ease, visibility 0s linear 360ms; opacity:0; translate:0 12px; visibility:hidden }
 .ao-launch.on{ opacity:1; translate:0 0; visibility:visible; transition:opacity 260ms ease, translate 360ms var(--ease, ease), background-color 200ms ease, visibility 0s }
-.ao-launch svg{ width:26px; height:26px }
-/* A soft grey ring breathes around the bubble, visible on both the dark and the light sections. */
-.ao-launch::before{ content:""; position:absolute; inset:-1px; border-radius:50%; border:1.5px solid rgb(140 140 136 / .7); animation:ao-breathe 2.8s ease-out infinite; pointer-events:none }
-@keyframes ao-breathe{ 0%{ opacity:.9; scale:1 } 70%,100%{ opacity:0; scale:1.45 } }
-.ao-launch:hover{ background:#000000 }
-.ao-launch:focus-visible{ outline:2px solid #FFFFFF; outline-offset:3px; box-shadow:0 0 0 6px #121413, 0 14px 34px rgb(0 0 0 / .3) }
-.ao-tip{ position:absolute; right:calc(100% + 12px); top:50%; translate:6px -50%; padding:8px 12px; background:#FFFFFF; color:#121413; font:500 14px/1 var(--sans, system-ui, sans-serif); white-space:nowrap; box-shadow:0 8px 24px rgb(0 0 0 / .18), 0 0 0 1px rgb(0 0 0 / .06); opacity:0; pointer-events:none; transition:opacity 180ms ease, translate 240ms var(--ease, ease) }
+.ao-launch svg{ width:26px; height:26px } .ao-launch svg path:last-child{ stroke:var(--ao-hot) }
+/* A soft ring breathes around the bubble. */
+.ao-launch::before{ content:""; position:absolute; inset:-1px; border-radius:50%; border:1.5px solid var(--ao-hot); animation:ao-breathe 2.8s ease-out infinite; pointer-events:none }
+@keyframes ao-breathe{ 0%{ opacity:.7; scale:1 } 70%,100%{ opacity:0; scale:1.4 } }
+.ao-launch:hover{ background:#2E2B28 }
+.ao-launch:focus-visible{ outline:2px solid var(--ao-hot); outline-offset:4px; border-radius:50% }
+.ao-tip{ position:absolute; right:calc(100% + 12px); top:50%; translate:6px -50%; padding:10px 14px; border:1px solid var(--ao-edge); border-radius:10px; background:var(--ao-cap); color:var(--ao-text); font:600 16px/1 var(--sans, system-ui, sans-serif); white-space:nowrap; opacity:0; pointer-events:none; transition:opacity 180ms ease, translate 240ms var(--ease, ease) }
 .ao-launch:hover .ao-tip, .ao-launch:focus-visible .ao-tip{ opacity:1; translate:0 -50% }
-.ao-panel{ position:fixed; right:20px; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:65; width:min(400px, calc(100vw - 32px)); height:min(640px, calc(100vh - 118px)); display:grid; grid-template-rows:auto 1fr auto; background:#FFFFFF; color:var(--ink, #121413); border:1px solid var(--line, #DCDBD5); box-shadow:0 30px 70px rgb(0 0 0 / .22); font-family:var(--sans, system-ui, sans-serif); opacity:0; translate:0 14px; visibility:hidden; transition:opacity 220ms ease, translate 320ms var(--ease, ease), visibility 0s linear 320ms }
-.ao-panel.on{ opacity:1; translate:0 0; visibility:visible; transition:opacity 220ms ease, translate 320ms var(--ease, ease), visibility 0s }
-.ao-head{ display:grid; grid-template-columns:1fr auto; gap:2px 12px; align-items:start; padding:18px 18px 14px; border-bottom:1px solid var(--line, #DCDBD5) }
-.ao-head h2{ margin:0; font:300 24px/1.1 var(--display, system-ui, sans-serif); letter-spacing:-0.03em }
-.ao-head p{ grid-column:1; margin:0; font-size:13.5px; line-height:1.45; color:var(--muted, #5B5D59) }
-.ao-x{ grid-column:2; grid-row:1 / span 2; display:grid; place-items:center; width:40px; height:40px; padding:0; border-radius:50%; border:1px solid var(--line, #DCDBD5); background:transparent; color:inherit; font-size:20px; line-height:1; cursor:pointer }
-.ao-x:hover{ border-color:var(--ink, #121413) }
+/* The panel grows with the conversation, out of the corner where the button sits. */
+.ao-panel{ position:fixed; right:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:65; width:min(420px, calc(100vw - 32px)); max-height:min(680px, calc(100dvh - 104px)); display:grid; grid-template-rows:auto minmax(0, 1fr) auto; overflow:hidden; background:var(--ao-back); color:var(--ao-text); border:1px solid var(--ao-edge); border-radius:18px; box-shadow:0 30px 80px rgb(0 0 0 / .6); font:400 16px/1.5 var(--sans, system-ui, sans-serif); transform-origin:calc(100% - 30px) calc(100% - 30px); opacity:0; scale:.94; visibility:hidden; transition:opacity 180ms ease, scale 260ms var(--ease, ease), visibility 0s linear 320ms }
+.ao-panel.on{ opacity:1; scale:1; visibility:visible; transition:opacity 180ms ease, scale 320ms var(--ease, ease), visibility 0s }
+.ao-head{ display:grid; grid-template-columns:1fr auto; gap:4px 16px; align-items:start; padding:20px 20px 16px; border-bottom:1px solid var(--ao-line) }
+.ao-head h2{ margin:0; font:640 22px/1.15 var(--wide, "Archivo", Arial, sans-serif); font-stretch:118%; letter-spacing:-.02em; color:var(--ao-text) }
+.ao-head p{ grid-column:1; margin:0; font-size:16px; line-height:1.4; color:var(--ao-quiet) }
+.ao-x{ grid-column:2; grid-row:1 / span 2; display:grid; place-items:center; width:44px; height:44px; padding:0; border-radius:10px; border:1px solid var(--ao-edge); background:var(--ao-cap); color:var(--ao-text); box-shadow:var(--ao-lip); cursor:pointer }
 .ao-panel .icon{ width:1.15em; height:1.15em; flex-shrink:0 }
 .ao-x .icon{ width:20px; height:20px }
-.ao-log{ overflow-y:auto; overscroll-behavior:contain; padding:18px; display:flex; flex-direction:column; gap:14px }
-.ao-msg{ max-width:88%; font-size:15px; line-height:1.55 }
+.ao-log{ overflow-y:auto; overscroll-behavior:contain; padding:20px; display:flex; flex-direction:column; gap:14px; scrollbar-color:var(--ao-edge) transparent }
+.ao-msg{ max-width:90%; border-radius:14px }
 .ao-msg p{ margin:0 }
 .ao-msg p + p{ margin-top:8px }
-.ao-msg a{ color:inherit; text-underline-offset:3px; overflow-wrap:anywhere }
-.ao-msg ul{ display:grid; gap:6px; margin:8px 0 0; padding-left:1.1em }
+.ao-msg a{ color:inherit; text-underline-offset:4px; overflow-wrap:anywhere }
+.ao-msg ul{ display:grid; gap:6px; margin:8px 0 0; padding-left:1.1em; list-style:disc }
 .ao-msg ul:first-child{ margin-top:0 }
 .ao-msg ul + p{ margin-top:8px }
-.ao-bot{ align-self:flex-start; padding:12px 14px; background:var(--paper, #F7F6F2) }
-.ao-me{ align-self:flex-end; padding:10px 14px; background:var(--ink, #121413); color:#FFFFFF }
-.ao-acts{ display:flex; flex-wrap:wrap; gap:10px 16px; margin-top:12px }
-.ao-acts a{ display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--ink, #121413); text-underline-offset:3px }
-.ao-book{ display:inline-flex; align-items:center; gap:8px; min-height:40px; padding:0 16px; background:var(--ink, #121413); color:#FFFFFF !important; text-decoration:none; font-size:12.5px !important; letter-spacing:.12em; text-transform:uppercase }
-.ao-chips{ display:flex; flex-wrap:wrap; gap:8px }
-.ao-chips button{ min-height:38px; padding:0 14px; border:1px solid var(--line, #DCDBD5); border-radius:999px; background:#FFFFFF; color:var(--ink, #121413); font:inherit; font-size:14px; text-align:left; cursor:pointer; transition:border-color 200ms ease }
-.ao-chips button:hover, .ao-chips button:focus-visible{ border-color:var(--ink, #121413) }
-.ao-card{ align-self:stretch; display:grid; gap:10px; justify-items:start; padding:14px; border:1px solid var(--ink, #121413) }
-.ao-card p{ margin:0; font:300 19px/1.25 var(--display, system-ui, sans-serif); letter-spacing:-0.02em }
-.ao-typing{ align-self:flex-start; display:inline-flex; gap:5px; padding:14px; background:var(--paper, #F7F6F2) }
-.ao-typing i{ width:6px; height:6px; border-radius:50%; background:var(--muted, #5B5D59); animation:ao-dot 1s ease-in-out infinite }
+.ao-bot{ align-self:flex-start; padding:12px 16px; border-bottom-left-radius:4px; background:#2A2724; color:var(--ao-text) }
+.ao-me{ align-self:flex-end; padding:12px 16px; border-bottom-right-radius:4px; background:var(--ao-hot); color:var(--ao-hot-ink) }
+.ao-acts{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin:14px 0 6px }
+.ao-acts a:not(.ao-book){ display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:600 }
+/* Keycaps, like every other button on the site. */
+.ao-book, .ao-chips button, .ao-form button{ display:inline-flex; align-items:center; gap:8px; min-height:44px; padding:0 16px; border:1px solid var(--ao-edge); border-radius:10px; background:var(--ao-cap); color:var(--ao-text); font:600 16px/1.25 var(--sans, system-ui, sans-serif); text-align:left; text-decoration:none; box-shadow:var(--ao-lip); cursor:pointer; touch-action:manipulation; transition:transform 150ms, box-shadow 150ms, background-color 200ms }
+.ao-x:hover, .ao-chips button:hover{ background:#2E2B28 }
+.ao-x:active, .ao-book:active, .ao-chips button:active, .ao-form button:active{ transform:translateY(2px); box-shadow:0 1px 0 #0a0908, 0 1px 0 1px var(--ao-edge) }
+.ao-book, .ao-form button{ background:var(--ao-hot); border-color:var(--ao-hot); color:var(--ao-hot-ink) !important; box-shadow:0 3px 0 color-mix(in srgb, var(--ao-hot) 52%, #000) }
+.ao-book:hover, .ao-form button:hover{ background:color-mix(in srgb, var(--ao-hot) 88%, #fff) }
+.ao-chips{ display:grid; justify-items:start; gap:12px; padding:2px 0 6px }
+.ao-card{ align-self:stretch; display:grid; gap:14px; justify-items:start; padding:16px 16px 20px; border:1px solid var(--ao-edge); border-radius:14px }
+.ao-card p{ margin:0; font:640 19px/1.25 var(--wide, "Archivo", Arial, sans-serif); font-stretch:112%; letter-spacing:-.01em }
+.ao-typing{ align-self:flex-start; display:inline-flex; gap:5px; padding:16px; border-radius:14px; border-bottom-left-radius:4px; background:#2A2724 }
+.ao-typing i{ width:7px; height:7px; border-radius:50%; background:var(--ao-hot); animation:ao-dot 1s ease-in-out infinite }
 .ao-typing i:nth-child(2){ animation-delay:.15s } .ao-typing i:nth-child(3){ animation-delay:.3s }
 @keyframes ao-dot{ 0%,100%{ opacity:.25 } 50%{ opacity:1 } }
-.ao-form{ display:grid; grid-template-columns:1fr auto; gap:8px; padding:12px 14px 10px; border-top:1px solid var(--line, #DCDBD5) }
-.ao-form input{ min-width:0; min-height:44px; padding:0 12px; border:1px solid var(--line, #DCDBD5); background:#FFFFFF; color:inherit; font:inherit; font-size:16px }
-.ao-form input:focus-visible{ outline:2px solid var(--ink, #121413); outline-offset:0; border-color:var(--ink, #121413) }
-.ao-form button{ min-height:44px; padding:0 16px; border:0; background:var(--ink, #121413); color:#FFFFFF; font:inherit; font-size:14px; font-weight:500; cursor:pointer }
-.ao-note{ grid-column:1 / -1; margin:0; font-size:12px; color:var(--muted, #5B5D59) }
+.ao-form{ display:grid; grid-template-columns:1fr auto; gap:12px 10px; padding:16px 20px 16px; border-top:1px solid var(--ao-line) }
+.ao-panel .ao-form input{ min-width:0; min-height:48px; padding:0 14px; border:1px solid #7d756b; border-radius:10px; background:#0D0D0D; color:var(--ao-text); font:inherit; font-size:16px }
+.ao-form input::placeholder{ color:var(--ao-quiet); opacity:1 }
+.ao-panel .ao-form input:focus-visible{ outline:2px solid var(--ao-hot); outline-offset:0; border-color:transparent }
+.ao-form button{ min-height:46px }
+.ao-note{ grid-column:1 / -1; margin:0; font-size:14px; line-height:1.4; color:var(--ao-quiet) }
 .ao-sr{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-.ao-panel :focus-visible{ outline:2px solid var(--ink, #121413); outline-offset:2px }
+.ao-panel :focus-visible{ outline:2px solid var(--ao-hot); outline-offset:3px }
 @media (max-width:600px){
-  .ao-panel{ inset:0; width:auto; height:100dvh; border:0; translate:0 24px }
+  .ao-panel{ inset:0; width:auto; height:100dvh; max-height:none; border:0; border-radius:0; scale:1; translate:0 24px } .ao-panel.on{ translate:0 0 }
+  /* Few messages sit low, next to the thumb and the text box. */
+  .ao-log > :first-child{ margin-top:auto }
+  .ao-form{ padding-bottom:calc(16px + env(safe-area-inset-bottom)) }
   .ao-launch{ right:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:56px; height:56px }
 }
 @media (hover:none){ .ao-tip{ display:none } }
-@media (prefers-reduced-motion: reduce){ .ao-launch, .ao-panel{ translate:none !important } .ao-launch::before, .ao-typing i{ animation:none; opacity:0 } }`;
+@media (prefers-reduced-motion: reduce){ .ao-launch, .ao-panel{ translate:none !important; scale:none !important } .ao-launch::before, .ao-typing i{ animation:none; opacity:0 } }`;
   document.head.insertAdjacentHTML('beforeend', `<style>${css}</style>`);
 
   /* markup */

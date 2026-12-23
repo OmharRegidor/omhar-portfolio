@@ -34,6 +34,7 @@ export class Stage {
   private last = performance.now(); private elapsed = 0; private typedAt = -1; private coding = START; private frame = 0; private slow = 0; private samples: number[] = []; private onScreen = true; private tier: number;
   private spots = new Map<string, { b: HTMLButtonElement; h: Hotspot }>(); private zone: Zone = "desk"; private v = new THREE.Vector3(); private veil = -1; private minute = -1;
   private tall: boolean; private w = 1; private h = 1; private dead = false;
+  private menu = false; private peek: number | null = null; private hop: number | null = null; private dip = 0; private back = 0;
   fps = 0;
   /** Used when taking stills: puts the subject in the middle instead of beside the text. */
   centre = false;
@@ -59,6 +60,13 @@ export class Stage {
     document.querySelectorAll("[data-scene]").forEach((s) => io.observe(s));
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.stop(); hooks.onFail(); });
     this.aim(); this.time = this.goal;
+  }
+
+  /** The site menu. While it is open the room stays on screen, and the camera looks at the place a link leads to. */
+  visit(open: boolean, t: number | null) {
+    const from = this.hop ?? this.time; this.menu = open;
+    if (!open) { this.peek = null; this.aim(); } else this.peek = t ?? (this.onScreen ? null : 16);
+    const to = this.peek ?? this.goal; this.hop = zoneAt(to) === zoneAt(from) && Math.abs(to - from) < 1.6 ? null : to;
   }
 
   start(config: EventConfig) { this.world.setEvent(config, hourNow(), true); void this.setEvent(config, true); this.renderer.setAnimationLoop(() => this.tick()); void this.renderer.compileAsync(this.world.scene, this.camera); }
@@ -163,10 +171,14 @@ export class Stage {
 
   /* one frame */
   private tick() {
-    if (document.hidden || !this.onScreen) return;
+    if (document.hidden || (!this.onScreen && !this.menu)) return;
     const now = performance.now(), raw = (now - this.last) / 1000, dt = Math.min(raw, 0.05), S = this.story.state;
     this.last = now; this.elapsed += dt; const t = this.elapsed; this.watch(raw);
-    this.time = Math.abs(this.goal - this.time) > 1.6 ? this.goal : damp(this.time, this.goal, 7, dt);
+    const goal = this.peek ?? this.goal;
+    // A visit to another part of the room dips to dark, then glides in the last bit of the way.
+    if (this.hop !== null) { this.dip = Math.min(1, this.dip + dt / 0.13); if (this.dip === 1) { this.time = this.peek === null ? this.hop : Math.max(0, this.hop - 0.3); this.hop = null; } }
+    else { this.dip = Math.max(0, this.dip - dt / 0.3); this.time = Math.abs(goal - this.time) > 1.6 ? goal : damp(this.time, goal, this.menu ? 3.2 : 7, dt); }
+    this.back = damp(this.back, this.menu ? 1 : 0, 5, dt);
     this.story.timeline.time(this.time);
     const zone = zoneAt(this.time), w = this.world; this.zone = zone;
     const studio = zone !== "desk"; w.studioMix = studio ? 1 : 0;
@@ -185,8 +197,8 @@ export class Stage {
     w.phone.glass.scale.setScalar(1 + 0.02 * ramp(S.order, 0, 0.5) * (1 - ramp(S.order, 0.5, 1)));
     this.fly(S.glide, zone);
     Object.assign(this.machine, { open: S.open, at: S.at, done: S.done }); if (zone === "machine") this.machine.update(dt, t); this.loadShots();
-    this.shoot(dt, zone); this.placeSpots(); this.hooks.onTime(this.time, zone);
-    const veil = CUTS.slice(1, -1).reduce((n, [b]) => Math.max(n, 1 - ramp(Math.abs(this.time - b), 0.03, 0.3)), 0); if (Math.abs(veil - this.veil) > 0.004) { this.veil = veil; this.canvas.style.opacity = String(1 - veil); }
+    this.shoot(dt, zone); this.placeSpots(); if (!this.menu && this.hop === null) this.hooks.onTime(this.time, zone);
+    const veil = CUTS.slice(1, -1).reduce((n, [b]) => Math.max(n, 1 - ramp(Math.abs(this.time - b), 0.03, 0.3)), this.dip); if (Math.abs(veil - this.veil) > 0.004) { this.veil = veil; this.canvas.style.opacity = String(1 - veil); }
     this.renderer.shadowMap.needsUpdate = this.tier > 0 && this.frame % 3 === 0; this.frame++;
     if (this.composer) { this.bloom!.strength = w.bloom; this.composer.render(dt); } else this.renderer.render(w.scene, this.camera);
   }
@@ -201,7 +213,7 @@ export class Stage {
   private shoot(dt: number, zone: Zone) {
     const S = this.story.state, c = this.camera; this.look.x = damp(this.look.x, this.pointer.x, 3, dt); this.look.y = damp(this.look.y, this.pointer.y, 3, dt);
     const free = zone === "desk" && this.time > 1.8 && this.time < 2.5 ? 0 : 1;
-    c.position.set(S.x + this.look.x * 0.28 * free, S.y - this.look.y * 0.16 * free, S.z); c.lookAt(S.tx, S.ty, S.tz); c.fov = S.fov;
+    c.position.set(S.x + this.look.x * 0.28 * free, S.y - this.look.y * 0.16 * free, S.z); c.lookAt(S.tx, S.ty, S.tz); c.fov = S.fov + 2.5 * this.back;
     const room = this.centre && this.time > 0.5 ? 0 : 1; c.setViewOffset(this.w, this.h, -S.sx * this.w * room, S.sy * this.h * room, this.w, this.h); c.updateProjectionMatrix();
   }
 

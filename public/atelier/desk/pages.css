@@ -17,6 +17,8 @@ html body[data-reveal][data-reveal] :is(textarea, input){ background:#171615; co
 html body[data-reveal][data-reveal] :is(.a-cta, .try-step){ background:#171615; border-radius:14px }
 html body[data-reveal][data-reveal] main .book{ background:var(--signal); color:var(--signal-ink); border-radius:10px; min-height:48px; font:600 17px/1.2 var(--sans); letter-spacing:0; text-transform:none }
 
-.sound{ position:relative; display:inline-flex; align-items:center; justify-content:center; flex:none; min-width:44px; min-height:44px; padding:0 10px; border:0; border-radius:10px; background:none; color:inherit; font:600 16px/1 var(--body, "Atkinson Hyperlegible Next", Arial, sans-serif); cursor:pointer; white-space:nowrap }
-.sound svg{ fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round } .sound .waves, .sound[data-on] .mute{ display:none } .sound[data-on] .waves{ display:inline; stroke:var(--signal) } .sound span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-.sound:hover{ background:rgb(255 255 255 / .07) }
+/* Floats at the lower left, the twin of the chat button at the lower right. */
+.sound{ position:fixed; left:24px; bottom:calc(24px + env(safe-area-inset-bottom)); z-index:45; display:grid; place-items:center; width:60px; height:60px; padding:0; border:1px solid #45403A; border-radius:50%; background:#23211F; color:#F2EDE4; cursor:pointer; box-shadow:0 12px 30px rgb(0 0 0 / .4); transition:background-color 200ms }
+.sound svg{ width:26px; height:26px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round } .sound .waves, .sound[data-on] .mute{ display:none } .sound[data-on] .waves{ display:inline; stroke:var(--signal) } .sound span{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+.sound:hover{ background:#2E2B28 } .sound:focus-visible{ border-radius:50% }
+@media (max-width:600px){ .sound{ left:16px; bottom:calc(16px + env(safe-area-inset-bottom)); width:56px; height:56px } }

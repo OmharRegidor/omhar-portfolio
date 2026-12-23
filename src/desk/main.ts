@@ -83,6 +83,14 @@ $$("[data-clip]").forEach((slot) => { const src = slot.dataset.clip; if (!src) r
 const clock = $("#foot-clock") as HTMLTimeElement | null, fmt = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Manila", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
 const tick = () => { if (clock) { const d = new Date(); clock.textContent = `${fmt.format(d)} PHT`; clock.dateTime = d.toISOString(); } }; tick(); setTimeout(() => { tick(); setInterval(tick, 60000); }, 60000 - (Date.now() % 60000));
 
+/* pointing at a menu link turns the camera to that part of the room */
+const PLACES: Record<string, number> = { "#work": 8.2, "#automations": 4.75, "#stack": 13.95, "/gear": 0.2, "#contact": 17.2 };
+addEventListener("desk-menu", (e) => {
+  const { open, place } = (e as CustomEvent<{ open: boolean; place: string | null }>).detail;
+  if (place) cue("select", { volume: 0.45, emphasis: "subtle" });
+  stage?.visit(open, place ? PLACES[place] ?? 0 : null);
+});
+
 /* 3D, after the text */
 function giveUp() { stage?.stop(); stage = null; root.classList.remove("live", "ready"); root.classList.add("still"); buttons(); }
 async function begin() {
