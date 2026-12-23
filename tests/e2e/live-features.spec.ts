@@ -9,7 +9,7 @@ test.beforeEach(async ({ page }) => {
 // here so the checks hold with or without a provider key; the routes themselves are covered by unit tests.
 
 test("the time-saved estimate shows its working and multiplies out", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/?still");
   await expect(page.locator("#calc-hours")).toHaveText("31");
   await expect(page.locator("#calc-money")).toHaveText("$465");
   await page.locator("#calc-hrs").fill("10");
@@ -29,7 +29,7 @@ test("a typed chat question gets the live answer, streamed in", async ({ page })
       body: "Omhar builds n8n automations and web apps.\n\nMessage him: https://wa.me/639506009518?text=Hi",
     }),
   );
-  await page.goto("/");
+  await page.goto("/?still");
   await page.locator(".ao-launch").click();
   await page.locator("#ao-in").fill("What does he build?");
   await page.locator(".ao-form button[type=submit]").click();
@@ -46,7 +46,7 @@ test("when no live model answers, the chat falls back to a prepared answer", asy
       body: "Thanks for reaching out! I can't answer that right now.",
     }),
   );
-  await page.goto("/");
+  await page.goto("/?still");
   await page.locator(".ao-launch").click();
   await page.locator("#ao-in").fill("What tech stack does he use?");
   await page.locator(".ao-form button[type=submit]").click();

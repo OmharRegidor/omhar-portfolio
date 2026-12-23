@@ -34,7 +34,7 @@ test("the Atelier pages load their own fonts, not Google's", async ({ page }) =>
   });
   await page.goto("/");
   await page.waitForLoadState("networkidle");
-  expect(await page.evaluate(() => document.fonts.check('300 16px "Geist"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('640 16px "Archivo"'))).toBe(true);
   expect(outside).toHaveLength(0);
 });
 

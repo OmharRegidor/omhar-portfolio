@@ -55,3 +55,7 @@ next-env.d.ts
 
 graphify-out/
 strix_runs/
+
+# built from src/desk by scripts/build-desk.ts
+/public/atelier/desk/js/
+/public/atelier/events/

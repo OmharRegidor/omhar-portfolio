@@ -22,7 +22,7 @@
 <meta name="twitter:description" content="The hardware behind every website, app and automation Omhar Regidor ships.">
 <meta name="twitter:image" content="https://omharregidor.vercel.app/atelier/gear/macbook-pro-m4-pro.jpg">
 <meta name="author" content="Omhar Regidor">
-<link rel="icon" href="/icon.jpg" type="image/jpeg">
+<link rel="icon" href="/atelier/desk/icons/normal.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-icon.jpg">
 <script type="application/ld+json">
 {
@@ -142,7 +142,7 @@
   ]
 }
 </script>
-<link rel="preload" href="/atelier/fonts/Geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/atelier/desk/fonts/Archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/atelier/fonts/fonts.css">
 <style>
 /* Layout: Atelier paper page. Fixed dark header, a short heading, then a 2-column grid of gear cards (photo on white, specs below). */
@@ -262,14 +262,16 @@ html.gv-dim{ background:#141414 }
   .top{ view-transition-name:top }
 }
 </style>
-<link rel="stylesheet" href="/atelier/glass.css">
 <link rel="stylesheet" href="/atelier/editorial.css">
+<!-- events:start --><script>(()=>{const r=[{id:"normal",priority:0,p:["#FF5B45","#140604","#FFB27A","#0D0D0D"],favicon:"/atelier/desk/icons/normal.svg"},{id:"birthday",from:[11,9],to:[11,13],priority:30,p:["#FFB23E","#1B0F00","#FF8F6B","#120C0A"],favicon:"/atelier/desk/icons/birthday.svg"},{id:"halloween",from:[10,24],to:[11,1],priority:20,p:["#FF9A3C","#1A0C00","#A9E8D2","#0A0C10"],favicon:"/atelier/desk/icons/halloween.svg"},{id:"christmas",from:[12,1],to:[1,6],priority:10,p:["#FFC95C","#1A1000","#FF7A5C","#0C0D0F"],favicon:"/atelier/desk/icons/christmas.svg"},{id:"newyear",from:[12,30],to:[1,2],priority:15,p:["#FFD36A","#1A1200","#7FB8FF","#0A0B12"],favicon:"/atelier/desk/icons/newyear.svg"}],n=document.documentElement,a=new URLSearchParams(location.search),d=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Manila",month:"numeric",day:"numeric"}).formatToParts(new Date),c=e=>Number(d.find(t=>t.type===e).value),i=c("month")*100+c("day"),o=e=>e[0]*100+e[1],m=e=>e.from&&(o(e.from)<=o(e.to)?i>=o(e.from)&&i<=o(e.to):i>=o(e.from)||i<=o(e.to)),l=a.get("event")||a.get("theme"),s=r.find(e=>e.id===(l==="none"?"normal":l))||r.filter(m).sort((e,t)=>t.priority-e.priority)[0]||r[0];n.dataset.event=s.id,["signal","signal-ink","glow","base"].forEach((e,t)=>n.style.setProperty("--"+e,s.p[t])),document.querySelector('link[rel="icon"]').href=s.favicon;const F=matchMedia("(prefers-reduced-motion: reduce)").matches||!window.WebGL2RenderingContext||a.has("still");n.classList.add(F?"still":"live")})();</script><!-- events:end -->
+<link rel="stylesheet" href="/atelier/desk/pages.css">
 </head>
-<body data-page="gear" data-reveal="dot">
+<body data-page="gear" data-reveal="off">
 
 <nav class="top solid" aria-label="Main">
   <a class="logo" href="/"><b>Omhar</b><span>Regidor</span></a>
-  <div class="top-links"><a href="/#work">Work</a><a href="/#automations">Automations</a><a href="/#stack">Stack</a><a href="/gear" aria-current="page">Gear</a><a href="/#clients">Clients</a><a href="/#contact">Contact</a></div>
+  <div class="top-links"><a href="/#work">Work</a><a href="/#automations">Automations</a><a href="/#stack">Stack</a><a href="/gear" aria-current="page">Gear</a><a href="/#contact">Contact</a></div>
+  <button class="sound" type="button" data-sound><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="mute" d="M16 9.500l5 5M21 9.500l-5 5"/></svg><span>Sound off</span></button>
   <a class="book" href="https://wa.me/639506009518?text=Hi%20Omhar%2C%20I%20saw%20your%20portfolio%20and%20want%20to%20talk%20about%20a%20project." target="_blank" rel="noopener">WhatsApp me</a>
 </nav>
 
@@ -421,9 +423,7 @@ html.gv-dim{ background:#141414 }
 })();
 </script>
 <script src="/atelier/site-menu.js"></script>
+<script type="module" src="/atelier/desk/js/sound.js"></script>
 <script src="/atelier/ask-omhar.js"></script>
-<script src="/atelier/glass.js"></script>
-<script src="/atelier/cursor.js"></script>
-<script src="/atelier/seasonal.js"></script>
 </body>
 </html>

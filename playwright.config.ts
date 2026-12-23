@@ -10,7 +10,8 @@ export default defineConfig({
     baseURL: "http://localhost:3000",
     trace: "retain-on-failure",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // The full browser, not the headless shell, so the 3D scene can use the graphics chip when there is one.
+  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"], channel: "chromium" } }],
   webServer: {
     command: "pnpm build && pnpm start -p 3000",
     port: 3000,

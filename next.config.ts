@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { EVENTS } from "./src/desk/events/config";
 
 // `'unsafe-inline'` on script-src is required for next-themes' pre-paint script
 // (prevents light-mode flash on dark-OS users on first visit). Replace with a
@@ -13,13 +14,21 @@ const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value:
-      "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'none'",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'none'",
   },
 ];
 
 // The Atelier redesign ships as static pages in public/atelier/ (edit them there). These rewrites serve them
 // at clean URLs ahead of the old React routes; the old homepage at the original-layout-v1 tag is the rollback.
+const eventPages = EVENTS.map(({ id }) => ({
+  source: "/",
+  has: [{ type: "query" as const, key: "event", value: id }],
+  destination: `/atelier/events/${id}.html`,
+}));
+
 const atelierPages = [
+  // One copy of the homepage per event, so a shared link shows that event's own picture.
+  ...eventPages,
   { source: "/", destination: "/atelier/index.html" },
   { source: "/gear", destination: "/atelier/gear.html" },
   { source: "/automations", destination: "/atelier/automations.html" },

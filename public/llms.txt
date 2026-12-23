@@ -1,7 +1,7 @@
 # Omhar Regidor
 > AI Systems and Business Automation Engineer based in Batangas, Philippines. Builds web apps, n8n workflow automations and AI assistants for startups and small businesses, and works remotely with clients in other countries.
 
-Updated: 2026-10-14
+Updated: 2026-12-23
 
 ## About
 - Role: Software Developer / AI Engineer at Noxa (2026)
@@ -18,7 +18,9 @@ Updated: 2026-10-14
 - Mobile app development: iOS and Android apps built with React Native.
 - Shopify store and product page design.
 
-## Web projects (10)
+## Web projects (12)
+- Noesis (Omhar's own project): trading journal with a trading bot, a calendar of daily wins and losses, analytics, a coach and market data. Sign-in required. https://noesis-journal.vercel.app
+- Tidewell (Omhar's own demo): 3D online shop for handmade ceramics, where one mug is shaped, glazed, fired and taken apart as you scroll. Nothing is sold. https://tidewell-store-eight.vercel.app
 - Video Generator: web app that turns a script and a voiceover into a finished 1080p documentary. AI plans the scenes, finds the pictures, makes the cuts and mixes the sound. Sign-in required. https://v2202610431966533958.ultrasrv.de/
 - Agad (Omhar's own startup): job application app with job alerts, AI-written job applications and one-click sending through Gmail. Watches onlinejobs.ph for new jobs and sends a ready-to-paste application to the user's own Gmail. https://applyfirst.tail1fc6ab.ts.net/
 - Creator Finder: invite-only web app for finding affordable UGC creators by country, tier, rate and follower count, nano and micro tier first. Sign-in required. https://comfit-creator-finder.vercel.app/login

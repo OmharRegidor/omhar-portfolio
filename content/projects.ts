@@ -1,8 +1,22 @@
 import { ProjectsSchema, type Project } from "./schemas";
 
-// Order matters: first 4 surface on the homepage "Recent Projects" section.
+// Order matters: first 5 surface on the homepage "Recent Projects" section.
 // /projects renders the full list. Cards link directly to the project URL.
 const data: Project[] = [
+  {
+    slug: "noesis",
+    name: "Noesis",
+    blurb:
+      "Omhar's own trading journal with a trading bot, a calendar of daily wins and losses, analytics, a coach and market data. Sign-in required.",
+    url: "https://noesis-journal.vercel.app",
+  },
+  {
+    slug: "tidewell",
+    name: "Tidewell",
+    blurb:
+      "Omhar's own demo of a 3D online shop for handmade ceramics. One mug is shaped, glazed, fired and taken apart as you scroll. Nothing is sold.",
+    url: "https://tidewell-store-eight.vercel.app",
+  },
   {
     slug: "video-generator",
     name: "Video Generator",

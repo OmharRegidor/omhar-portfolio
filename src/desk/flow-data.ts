@@ -1,0 +1,13 @@
+export interface FlowNode { id: string; name: string; sub: string; icon: string; step: string }
+export interface Flow { id: string; nodes: FlowNode[]; links: [string, string][]; run: string[] }
+
+/* The real chains, node for node, from the n8n workflows on /automations. */
+const n = (id: string, name: string, sub: string, icon: string, step: string): FlowNode => ({ id, name, sub, icon, step });
+export const FLOWS: Flow[] = [
+  { id: "live-inbox", nodes: [n("gmail", "Gmail Trigger", "New email", "gmail", "New email. Where is my order #1001?"), n("filter", "Filter", "Keeps real emails", "filter", "Kept, a real customer"), n("triage", "Triage (cheap)", "Response text", "openai", "Needs a reply, yes"), n("needs", "Needs CS reply?", "IF", "ifx", "True, take the reply path"), n("lookup", "HTTP Request", "Store lookup", "http", "Order #1001, shipped"), n("writer", "Message a model", "Writes the reply", "openai", "Reply drafted"), n("draft", "Create a draft", "Gmail draft", "gmail", "Draft saved in Gmail"), n("log", "HTTP Request", "Logs the run", "http", "Run logged"), n("skip", "Skip, cs-skipped", "Adds a Gmail label", "tag", "")],
+    links: [["gmail", "filter"], ["filter", "triage"], ["triage", "needs"], ["needs", "lookup"], ["needs", "skip"], ["lookup", "writer"], ["writer", "draft"], ["draft", "log"]], run: ["gmail", "filter", "triage", "needs", "lookup", "writer", "draft", "log"] },
+  { id: "sales-pulse", nodes: [n("sched", "Schedule Trigger", "Daily", "clock", "Daily schedule fires"), n("orders", "Get many orders", "getAll: order", "shopify", "Yesterday’s orders pulled"), n("code", "Code in JavaScript", "Totals and trends", "code", "Totals and top products"), n("ai", "Message a model", "Writes the summary", "openai", "Summary written"), n("slack", "Send a message", "post: message", "slack", "Posted to the team channel"), n("log", "HTTP Request", "Logs the run", "http", "Run logged")],
+    links: [["sched", "orders"], ["orders", "code"], ["code", "ai"], ["ai", "slack"], ["slack", "log"]], run: ["sched", "orders", "code", "ai", "slack", "log"] },
+  { id: "sop", nodes: [n("hook", "Webhook", "POST from Slack", "webhook", "How do I process a return?"), n("ack", "Respond to Webhook", "Instant receipt", "webhook", "200 OK, received"), n("agent", "AI Agent", "Answers the question", "robot", "Answer ready"), n("model", "OpenAI Chat Model", "Model", "openai", "Reads the written procedures"), n("reply", "HTTP Request", "Posts the answer", "http", "Answer posted in Slack")],
+    links: [["hook", "ack"], ["ack", "agent"], ["agent", "model"], ["agent", "reply"]], run: ["hook", "ack", "agent", "model", "reply"] },
+];
