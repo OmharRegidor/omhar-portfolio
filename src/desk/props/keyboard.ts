@@ -45,6 +45,9 @@ export class Keyboard {
   private down = new Map<string, number>();
   private caps = new Map<number, { mesh: THREE.InstancedMesh; ids: number[] }>();
   private stems: THREE.InstancedMesh;
+  private house: THREE.InstancedMesh;
+  /** The housing and the stem, each plain and in full detail. */
+  private shapes = [true, false].map((tiny) => [slab(0.142, 0.1, 0.142, 0.02, 0.012, [], tiny), slab(0.066, 0.07, 0.066, 0.012, 0.008, [], tiny)] as const);
   private legends: THREE.InstancedMesh;
   private legendMat: THREE.MeshStandardMaterial;
   private traces: THREE.MeshStandardMaterial;
@@ -90,11 +93,11 @@ export class Keyboard {
     this.legends = new THREE.InstancedMesh(lg, this.legendMat, all.length); this.legends.frustumCulled = false; capsG.add(this.legends);
 
     // Switches: a housing and a coloured stem.
-    const house = new THREE.InstancedMesh(slab(0.142, 0.1, 0.142, 0.02, 0.012), std("#26211f", 0.35, 0.1, { transparent: false }), 80);
-    this.stems = new THREE.InstancedMesh(slab(0.066, 0.07, 0.066, 0.012, 0.008), std("#d8cfc0", 0.4), 80);
+    const house = new THREE.InstancedMesh(this.shapes[0]![0], std("#26211f", 0.35, 0.1, { transparent: false }), 80);
+    this.stems = new THREE.InstancedMesh(this.shapes[0]![1], std("#d8cfc0", 0.4), 80);
     this.keys.forEach((k, i) => { house.setMatrixAt(i, this.m.makeTranslation(k.x, 0.13, k.z)); });
     house.castShadow = !small; house.frustumCulled = this.stems.frustumCulled = false;
-    switchG.add(house, this.stems);
+    switchG.add(house, this.stems); this.house = house;
 
     const holes = this.keys.map((k) => { const p = new THREE.Path(), h = 0.066, z = -k.z; p.moveTo(k.x - h, z - h); p.lineTo(k.x - h, z + h); p.lineTo(k.x + h, z + h); p.lineTo(k.x + h, z - h); p.closePath(); return p; });
     plateG.add(mesh(slab(3.1, 0.02, 1.22, 0.05, 0.004, holes), std("#a59f97", 0.34, 0.9), [0, 0.13, 0], !small));
@@ -128,6 +131,9 @@ export class Keyboard {
     capsG.add(knob, ring);
     this.write(0);
   }
+
+  /** The switches are only seen up close when the keyboard is apart. On the desk the keycaps hide them. */
+  closeUp(on: boolean) { const [house, stem] = this.shapes[on ? 1 : 0]!; this.house.geometry = house; this.stems.geometry = stem; }
 
   press(code: string) { this.down.set(code, 1); this.dirty = true; }
   release(code: string) { if (this.down.has(code)) this.down.set(code, 0.99); }

@@ -32,11 +32,11 @@ export function roundRect(w: number, d: number, r: number) {
   return s;
 }
 
-/** A flat slab with rounded corners and a machined edge. Bottom at y 0. */
-export function slab(w: number, h: number, d: number, r: number, bevel = 0.012, holes: THREE.Path[] = []) {
+/** A flat slab with rounded corners and a machined edge. Bottom at y 0. Parts only a few pixels wide use tiny, which has a tenth of the triangles. */
+export function slab(w: number, h: number, d: number, r: number, bevel = 0.012, holes: THREE.Path[] = [], tiny = false) {
   const shape = roundRect(w - bevel * 2, d - bevel * 2, Math.max(0.01, r - bevel));
   shape.holes.push(...holes);
-  const g = new THREE.ExtrudeGeometry(shape, { depth: h - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10 });
+  const g = new THREE.ExtrudeGeometry(shape, { depth: h - bevel * 2, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: tiny ? 1 : 3, curveSegments: tiny ? 3 : 10 });
   g.rotateX(-Math.PI / 2); g.translate(0, bevel, 0);
   return g;
 }

@@ -10,7 +10,7 @@ export function laptop() {
   const g = new THREE.Group(), body = anodised(), screen = laptopScreen();
   g.add(mesh(slab(3.12, 0.1, 2.2, 0.13, 0.022), body, [0, 0.02, 0]));
   const well = mesh(slab(2.74, 0.004, 1.06, 0.05, 0.001), std("#0c0c0d", 0.8), [0, 0.119, -0.36], false);
-  const keys = new THREE.InstancedMesh(slab(0.164, 0.014, 0.156, 0.024, 0.005), std("#17171a", 0.66), 14 * 5 + 1);
+  const keys = new THREE.InstancedMesh(slab(0.164, 0.014, 0.156, 0.024, 0.005, [], true), std("#17171a", 0.66), 14 * 5 + 1);
   const m = new THREE.Matrix4(); let i = 0;
   for (let r = 0; r < 5; r++) for (let k = 0; k < 14; k++) keys.setMatrixAt(i++, m.makeTranslation((k - 6.5) * 0.19, 0.122, -0.77 + r * 0.183));
   keys.setMatrixAt(i, m.makeScale(6.3, 1, 1).setPosition(0, 0.122, 0.142));
@@ -31,7 +31,7 @@ export function oldLaptop() {
   const g = new THREE.Group(), shell = std("#1a1a1b", 0.78, 0.05);
   g.add(mesh(slab(3.38, 0.12, 2.32, 0.06, 0.016), shell, [0, 0.03, 0]));
   g.add(mesh(slab(3.0, 0.004, 1.02, 0.04, 0.001), std("#0d0d0e", 0.9), [0, 0.15, -0.3], false));
-  const keys = new THREE.InstancedMesh(slab(0.176, 0.026, 0.164, 0.03, 0.008), std("#232325", 0.62), 78), m = new THREE.Matrix4();
+  const keys = new THREE.InstancedMesh(slab(0.176, 0.026, 0.164, 0.03, 0.008, [], true), std("#232325", 0.62), 78), m = new THREE.Matrix4();
   for (let i = 0; i < 78; i++) keys.setMatrixAt(i, m.makeTranslation(((i % 15) - 7) * 0.197, 0.152, -0.7 + Math.floor(i / 15) * 0.192));
   keys.castShadow = true; keys.count = 75; g.add(keys);
   const nub = mesh(new THREE.SphereGeometry(0.046, 20, 14), std("#ff3b28", 0.72, 0, { emissive: "#ff3b28", emissiveIntensity: 0.5 }), [-0.1, 0.19, -0.22]); nub.scale.y = 0.72; g.add(nub);

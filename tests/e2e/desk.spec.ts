@@ -45,6 +45,20 @@ test("blowing out the candles works from the keyboard", async ({ page }) => {
   await expect(page.locator("#say")).toHaveText("All out. Thank you.", { timeout: 30_000 });
 });
 
+test("the desk is only drawn while it is in view and something moves", async ({ page }) => {
+  test.setTimeout(120_000);
+  await page.goto("/?event=normal&quality=0"); await ready(page);
+  const drawn = () => page.evaluate(() => (window as unknown as { desk: { drawn: number } }).desk.drawn);
+  const during = async (ms: number) => { const from = await drawn(); await page.waitForTimeout(ms); return (await drawn()) - from; };
+  await expect.poll(() => during(500), { timeout: 30_000 }).toBeGreaterThan(0);
+  await page.evaluate(() => document.querySelector("#automations")!.scrollIntoView({ behavior: "instant" }));
+  await expect.poll(() => during(1000), { timeout: 20_000 }).toBe(0);
+  await page.evaluate(() => { const s = document.querySelector("#featured")!, r = s.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + (r.height - innerHeight) * 0.5, behavior: "instant" }); });
+  await expect.poll(() => during(500), { timeout: 20_000 }).toBeGreaterThan(0);
+  await expect.poll(() => during(1000), { timeout: 40_000 }).toBe(0);
+  await page.mouse.move(300, 300); await expect.poll(() => during(300), { timeout: 10_000 }).toBeGreaterThan(0);
+});
+
 test("sound starts with the first click, and turning it off is remembered on the other pages", async ({ page }) => {
   await page.addInitScript(() => { const w = window as unknown as { made: number }, start = AudioScheduledSourceNode.prototype.start; w.made = 0; for (const C of [AudioScheduledSourceNode, AudioBufferSourceNode]) { const old = C.prototype.start ?? start; C.prototype.start = function (this: AudioScheduledSourceNode, ...a: number[]) { w.made++; return (old as (...n: number[]) => void).apply(this, a); }; } });
   const made = () => page.evaluate(() => (window as unknown as { made: number }).made);

@@ -10,6 +10,7 @@ import type { EventConfig } from "./events/config";
 import { manilaHour } from "./events/dates";
 import { clamp01, damp, disposeTree, glow, glowSprite, mesh, ramp, slab } from "./kit";
 import { Machine } from "./machine";
+import { CALM, FAST, Pace, sharpness } from "./pace";
 import { buildStory, CUTS, GALLERY_X, MARKS, zoneAt, type Zone } from "./story";
 import type { EventSet, Hotspot } from "./types";
 import { World } from "./world";
@@ -35,7 +36,8 @@ export class Stage {
   private spots = new Map<string, { b: HTMLButtonElement; h: Hotspot }>(); private zone: Zone = "desk"; private v = new THREE.Vector3(); private veil = -1; private minute = -1;
   private tall: boolean; private w = 1; private h = 1; private dead = false;
   private menu = false; private peek: number | null = null; private hop: number | null = null; private dip = 0; private back = 0;
-  fps = 0;
+  private pace = new Pace(); private rate = FAST; private awake = 0; private settled = 0; private lit = "";
+  fps = 0; /** Pictures drawn so far. */ drawn = 0;
   /** Used when taking stills: puts the subject in the middle instead of beside the text. */
   centre = false;
 
@@ -56,6 +58,7 @@ export class Stage {
     ScrollTrigger.create({ start: 0, end: "max", onUpdate: () => this.aim(), onRefresh: () => { this.measure(); this.aim(); } });
     addEventListener("resize", this.onResize); addEventListener("pointermove", this.onPointer, { passive: true });
     document.addEventListener("keydown", this.onKey); document.addEventListener("keyup", this.onKey);
+    for (const kind of ["pointerdown", "keydown"]) document.addEventListener(kind, () => this.wake(4000), { passive: true });
     const io = new IntersectionObserver((es) => { es.forEach((e) => (e.target as HTMLElement).toggleAttribute("data-near", e.isIntersecting)); this.onScreen = !!document.querySelector("[data-scene][data-near]"); this.last = performance.now(); });
     document.querySelectorAll("[data-scene]").forEach((s) => io.observe(s));
     canvas.addEventListener("webglcontextlost", (e) => { e.preventDefault(); this.stop(); hooks.onFail(); });
@@ -64,17 +67,53 @@ export class Stage {
 
   /** The site menu. While it is open the room stays on screen, and the camera looks at the place a link leads to. */
   visit(open: boolean, t: number | null) {
+    this.wake(1500);
     const from = this.hop ?? this.time; this.menu = open;
     if (!open) { this.peek = null; this.aim(); } else this.peek = t ?? (this.onScreen ? null : 16);
     const to = this.peek ?? this.goal; this.hop = zoneAt(to) === zoneAt(from) && Math.abs(to - from) < 1.6 ? null : to;
   }
 
-  start(config: EventConfig) { this.world.setEvent(config, hourNow(), true); void this.setEvent(config, true); this.renderer.setAnimationLoop(() => this.tick()); void this.renderer.compileAsync(this.world.scene, this.camera); }
+  start(config: EventConfig) { this.world.setEvent(config, hourNow(), true); void this.setEvent(config, true); this.renderer.setAnimationLoop((now) => this.turn(now)); setTimeout(() => this.warm(), 800); }
   stop() { this.dead = true; this.renderer.setAnimationLoop(null); }
+
+  /** Full speed for this many milliseconds. */
+  private wake(ms: number) { this.awake = Math.max(this.awake, performance.now() + ms); }
+
+  /** Decides whether this refresh of the screen needs a new picture. */
+  private turn(now: number) {
+    if (document.hidden || (!this.onScreen && !this.menu)) return;
+    const moving = this.hop !== null || this.dip > 0 || Math.abs((this.peek ?? this.goal) - this.time) > 0.002 || performance.now() < this.awake, rate = moving ? FAST : CALM;
+    if (rate !== this.rate) { this.rate = rate; this.samples = []; }
+    if (!this.pace.due(now, rate)) return;
+    this.settled = moving || !this.calm() ? 0 : this.settled + 1;
+    // Nothing here moves by itself, so after three seconds the last picture simply stays.
+    if (this.settled > CALM * 3) { this.last = performance.now(); return; }
+    this.tick();
+  }
+  /** True in the places where nothing moves unless the visitor does something. */
+  private calm() { return this.zone === "gallery" || (this.zone === "keys" && this.world.keyboard.wave < 0 && !this.guests.some((g) => g.leaving || g.set.hotspots?.some((h) => h.zone === "keys"))); }
+
+  /** Only the lights that reach a place are switched on there. A light at zero still costs as much as a bright one. */
+  private light(zone: Zone) {
+    const w = this.world, desk = zone === "desk"; if (zone === this.lit) return; this.lit = zone;
+    for (const l of [w.key, w.day, w.bounce, w.screenLight]) l.visible = desk;
+    w.studio.visible = w.studioRim.visible = !desk; w.accent.visible = desk || zone === "keys"; w.keyboard.closeUp(zone === "keys");
+  }
+  /** Builds the materials of the other places early, so the first visit does not stutter. */
+  private warm() {
+    if (this.dead) return; const { scene, keyboard } = this.world, was = this.lit as Zone, target = this.renderer.getRenderTarget();
+    // Materials are built differently for the glow pass, so it has to be in place while they are prepared.
+    this.renderer.setRenderTarget(this.composer?.renderTarget1 ?? null);
+    for (const [zone, part] of [["machine", this.machine.group], ["gallery", this.gallery], ["keys", keyboard.group]] as const) {
+      if (zone === this.zone) continue; const seen = part.visible, home = part.parent!; this.light(zone); part.visible = true; home.remove(part);
+      void this.renderer.compileAsync(part, this.camera, scene); home.add(part); part.visible = seen;
+    }
+    this.light(was); this.renderer.setRenderTarget(target);
+  }
 
   /* events */
   async setEvent(config: EventConfig, first = false) {
-    const turn = ++this.wanted, hour = hourNow();
+    const turn = ++this.wanted, hour = hourNow(); this.wake(4000);
     this.guests.forEach((g) => { if (!g.leaving) { g.leaving = true; g.age = 0; } });
     this.clearSpots(); this.machine.setCarrier(null); this.world.dim = this.world.flicker = 1;
     this.world.setEvent(config, hour, first); this.world.keyboard.accent.set(config.palette.signal);
@@ -141,7 +180,7 @@ export class Stage {
   }
   private loadShots() {
     this.gallery.children.forEach((g, i) => { const u = g.userData as { src: string; mat: THREE.MeshBasicMaterial; refl: THREE.Mesh; loaded: boolean }; if (u.loaded || this.time < 6 || this.time < i + 6.4) return; u.loaded = true;
-      new THREE.TextureLoader().load(u.src, (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; u.mat.map = tex; u.mat.color.setScalar(0.94); u.mat.needsUpdate = true; ((u.refl.material as THREE.ShaderMaterial).uniforms.map as { value: unknown }).value = tex; u.refl.visible = true; }); });
+      new THREE.TextureLoader().load(u.src, (tex) => { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; u.mat.map = tex; u.mat.color.setScalar(0.94); u.mat.needsUpdate = true; ((u.refl.material as THREE.ShaderMaterial).uniforms.map as { value: unknown }).value = tex; u.refl.visible = true; this.wake(500); }); });
   }
 
   /* scroll */
@@ -157,21 +196,20 @@ export class Stage {
   private onResize = () => { const tall = innerWidth / innerHeight < 0.95; this.resize(); if (tall !== this.tall) { this.tall = tall; this.story = buildStory(tall); } this.measure(); this.aim(); };
   private resize() {
     const box = this.canvas.parentElement!; this.w = box.clientWidth; this.h = box.clientHeight;
-    const dpr = Math.min(devicePixelRatio, this.tier === 2 ? 1.75 : this.tier < 0 ? 1 : this.w < 820 ? 1.5 : 1.25);
+    const dpr = sharpness(devicePixelRatio, this.w, this.h, this.tier === 2 ? 1.5 : this.tier < 0 ? 1 : this.w < 820 ? 1.5 : 1.25); this.wake(500);
     this.renderer.setPixelRatio(dpr); this.renderer.setSize(this.w, this.h, false); this.renderer.shadowMap.enabled = this.tier > 0; this.camera.aspect = this.w / this.h;
     if (this.tier === 2) {
       this.composer?.dispose(); const rt = new THREE.WebGLRenderTarget(this.w * dpr, this.h * dpr, { type: THREE.HalfFloatType, samples: 4 }); this.composer = new EffectComposer(this.renderer, rt);
       this.bloom = new UnrealBloomPass(new THREE.Vector2(this.w / 2, this.h / 2), 0.3, 0.55, 1.0); this.composer.addPass(new RenderPass(this.world.scene, this.camera)); this.composer.addPass(this.bloom); this.composer.addPass(new OutputPass()); this.composer.setPixelRatio(1); this.composer.setSize(this.w * dpr, this.h * dpr);
     } else { this.composer?.dispose(); this.composer = null; }
   }
-  private onPointer = (e: PointerEvent) => { if (e.pointerType === "mouse") this.pointer.set((e.clientX / this.w) * 2 - 1, (e.clientY / this.h) * 2 - 1); };
+  private onPointer = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; this.wake(900); this.pointer.set((e.clientX / this.w) * 2 - 1, (e.clientY / this.h) * 2 - 1); };
   /* a visitor who types also writes the code on the laptop, a few characters per press */
   private onKey = (e: KeyboardEvent) => { const el = e.target as HTMLElement; if (el.closest("input, textarea, select, [contenteditable]") || e.repeat) return; if (e.type === "keydown") { this.world.keyboard.press(e.code); this.coding += 0.16; } else this.world.keyboard.release(e.code); };
   tap(code: string) { this.world.keyboard.press(code); setTimeout(() => this.world.keyboard.release(code), 110); }
 
   /* one frame */
   private tick() {
-    if (document.hidden || (!this.onScreen && !this.menu)) return;
     const now = performance.now(), raw = (now - this.last) / 1000, dt = Math.min(raw, 0.05), S = this.story.state;
     this.last = now; this.elapsed += dt; const t = this.elapsed; this.watch(raw);
     const goal = this.peek ?? this.goal;
@@ -183,6 +221,7 @@ export class Stage {
     const zone = zoneAt(this.time), w = this.world; this.zone = zone;
     const studio = zone !== "desk"; w.studioMix = studio ? 1 : 0;
     w.desk.visible = zone === "desk" || zone === "keys"; w.rest.visible = zone === "desk"; this.machine.group.visible = zone === "machine"; this.gallery.visible = zone === "gallery";
+    const arrived = zone !== this.lit; this.light(zone);
     const minute = Math.floor(Date.now() / 30000); if (minute !== this.minute) { this.minute = minute; w.setHour(hourNow()); }
     w.update(dt, t);
     w.keyboard.apart = S.apart; w.keyboard.update(dt); this.moveGuests(dt, t, Math.min(raw, 0.3));
@@ -199,7 +238,8 @@ export class Stage {
     Object.assign(this.machine, { open: S.open, at: S.at, done: S.done }); if (zone === "machine") this.machine.update(dt, t); this.loadShots();
     this.shoot(dt, zone); this.placeSpots(); if (!this.menu && this.hop === null) this.hooks.onTime(this.time, zone);
     const veil = CUTS.slice(1, -1).reduce((n, [b]) => Math.max(n, 1 - ramp(Math.abs(this.time - b), 0.03, 0.3)), this.dip); if (Math.abs(veil - this.veil) > 0.004) { this.veil = veil; this.canvas.style.opacity = String(1 - veil); }
-    this.renderer.shadowMap.needsUpdate = this.tier > 0 && this.frame % 3 === 0; this.frame++;
+    // Only the desk lamp casts shadows, so away from the desk there are none to draw.
+    this.renderer.shadowMap.needsUpdate = this.tier > 0 && zone === "desk" && (arrived || this.frame % 3 === 0); this.frame++; this.drawn++;
     if (this.composer) { this.bloom!.strength = w.bloom; this.composer.render(dt); } else this.renderer.render(w.scene, this.camera);
   }
 
@@ -221,7 +261,7 @@ export class Stage {
   private watch(raw: number) {
     if (raw > 0.4 || this.frame < 40) return; this.samples.push(raw); if (this.samples.length < 70) return;
     const mean = this.samples.reduce((a, b) => a + b, 0) / this.samples.length; this.fps = Math.round(1 / mean); this.samples = [];
-    if (this.fps < (this.tier < 1 ? 26 : innerWidth < 820 ? 34 : 46)) this.slow++; else this.slow = 0;
+    if (this.fps < (this.rate / FAST) * (this.tier < 1 ? 26 : innerWidth < 820 ? 34 : 46)) this.slow++; else this.slow = 0;
     if (this.slow >= 2 && this.tier > -1 && !new URLSearchParams(location.search).has("quality")) { this.tier--; this.slow = 0; this.resize(); }
   }
   get memory() { return { ...this.renderer.info.memory, tier: this.tier, fps: this.fps, time: this.time, props: this.guests.length }; }
