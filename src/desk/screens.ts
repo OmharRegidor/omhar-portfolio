@@ -18,6 +18,8 @@ class Screen<V extends string> {
     this.texture.colorSpace = THREE.SRGBColorSpace; this.texture.anisotropy = 8;
     this.material = new THREE.MeshBasicMaterial({ map: this.texture });
   }
+  /** Draws again at the next chance, for a picture that has just arrived. */
+  refresh() { this.last = ""; }
   render(s: ScreenState, force = false) {
     const key = this.view + JSON.stringify(s);
     if (key === this.last && !force) return;
@@ -67,12 +69,18 @@ export const laptopScreen = () => new Screen<"idle">(1280, 800, "idle", (c, _v, 
   });
 });
 
-export const phoneScreen = () => new Screen<PhoneView>(540, 1120, "idle", (c, view, s) => {
+export const phoneScreen = () => {
+  const photo = new Image(), screen = new Screen<PhoneView>(540, 1120, "idle", (c, view, s) => drawPhone(c, view, s, photo));
+  photo.onload = () => screen.refresh(); photo.src = "/atelier/desk/wallpaper.webp";
+  return screen;
+};
+function drawPhone(c: CanvasRenderingContext2D, view: PhoneView, s: ScreenState, photo: HTMLImageElement) {
   c.fillStyle = "#0b0b0b"; c.beginPath(); c.roundRect(0, 0, 540, 1120, 64); c.fill(); c.save(); c.clip();
   c.textAlign = "left";
   if (view === "idle") {
-    c.textAlign = "center"; c.fillStyle = "#F2EDE4"; c.font = `600 132px ${WIDE}`; c.fillText(s.time, 270, 330);
-    c.font = `400 32px ${SANS}`; c.fillStyle = "#B4ADA2"; c.fillText("Batangas, Philippines", 270, 388);
+    if (photo.complete && photo.naturalWidth) c.drawImage(photo, 0, 0, 540, 1120);
+    c.textAlign = "center"; c.fillStyle = "#F2EDE4"; c.font = `600 112px ${WIDE}`; c.fillText(s.time, 270, 156);
+    c.font = `400 32px ${SANS}`; c.fillStyle = "#D8D1C6"; c.fillText("Batangas, Philippines", 270, 206);
     c.restore(); return;
   }
   c.fillStyle = "#171513"; c.fillRect(0, 0, 540, 160);
@@ -97,4 +105,4 @@ export const phoneScreen = () => new Screen<PhoneView>(540, 1120, "idle", (c, vi
     }
   }
   c.restore();
-});
+}

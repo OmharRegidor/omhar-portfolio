@@ -25,7 +25,7 @@ const along = (d: number): [number, number, number] => [SC[0] + N[0] * d, SC[1] 
 export function buildStory(tall: boolean) {
   const s: State = { ...shot([0, 0, 0], [0, 0, 0], 34), open: 0, at: 0, done: 0, apart: 0, order: 0, glide: 0 };
   const tl = gsap.timeline({ paused: true, defaults: { ease: "sine.inOut" } });
-  const hero = tall ? shot([0.1, 4.4, 12.2], [0.62, 1.8, -0.6], 40, 0, 0.225) : shot([0.5, 3.3, 9.7], [1.35, 1.75, -0.8], 34, 0.185, 0.045);
+  const hero = tall ? shot([-0.14, 4.4, 12.7], [0.36, 1.8, -0.6], 42, 0, 0.225) : shot([0.5, 3.3, 9.7], [1.35, 1.75, -0.8], 34, 0.185, 0.045);
   const layer = (i: number) => { const y = M + (2 - i) * GAP; return tall ? shot([4.6, y + 3.3, 9.6], [0, y + 0.1, 0], 40, 0, 0.17) : shot([4.3 + (i % 2) * 1.1, y + 2.25, 6.6 - (i % 2) * 0.7], [0, y + 0.12, 0], 36, 0.17, 0); };
   const keys: [number, Shot, string?][] = [
     [0, hero], [0.35, hero],

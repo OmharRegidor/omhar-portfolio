@@ -40,7 +40,7 @@ const christmas: EventFactory = ({ world, small }) => {
   group.add(bulbs);
 
   // Snow only exists inside the globe. The little house sits under a palm.
-  const globe = new THREE.Group(); globe.position.set(-0.8, 0, 2.05); globe.scale.setScalar(0.92); group.add(globe);
+  const globe = new THREE.Group(); globe.position.set(-0.5, 0, -0.05); globe.scale.setScalar(0.64); group.add(globe);
   const wood = std("#5a3420", 0.5), snow = std("#f3f1ec", 0.9);
   globe.add(mesh(new THREE.LatheGeometry([[0, 0], [0.62, 0], [0.64, 0.06], [0.54, 0.22], [0.5, 0.26], [0, 0.26]].map(([x, y]) => new THREE.Vector2(x, y)), 48), wood), mesh(new THREE.TorusGeometry(0.5, 0.025, 10, 48).rotateX(Math.PI / 2), brass, [0, 0.27, 0]));
   const hill = new THREE.SphereGeometry(0.5, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2); hill.scale(1, 0.26, 1); globe.add(mesh(hill, snow, [0, 0.3, 0]));

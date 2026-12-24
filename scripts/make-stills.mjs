@@ -15,7 +15,7 @@ for (const event of events) for (const [suffix, width, height] of [["", 1440, 90
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: suffix === "-tall" ? 2 : 1 });
   await page.goto(`${site}/?event=${event}&quality=1&hour=16.6`); await page.waitForSelector("html.ready", { timeout: 90000 });
   if (suffix === "-social") {
-    await page.addStyleTag({ content: ".nav,.top .btn,.season-bar,.spots,.ao-launch,.hero .row{display:none!important} .hero h1{font-size:76px} .hero .copy{max-width:560px}" });
+    await page.addStyleTag({ content: ".nav,.top .btn,.mm-btn,.sound,.season-bar,.spots,.ao-launch,.hero .row{display:none!important} .hero h1{font-size:76px} .hero .copy{max-width:560px}" });
     await page.waitForTimeout(1800); await page.screenshot({ path: `${out}/${event}-social.jpg`, type: "jpeg", quality: 84 });
   } else {
     await page.addStyleTag({ content: "body>*:not(.scene){visibility:hidden!important} body>*:not(.scene) *{visibility:hidden!important}" });
